@@ -1,0 +1,310 @@
+{
+  "site": {
+    "brand": "BaseTools",
+    "brand_zh": "基地工具",
+    "domain": "https://basetools.pages.dev",
+    "cf_analytics_token": "",
+    "vip_buy_url": "",
+    "tagline_zh": "说句话生成任意 3D 实体方块建筑、游戏贴图图纸与 3×3 合成配方",
+    "tagline_en": "AI Prompt-to-3D Voxel Buildings, Textured Blueprints & 3×3 Crafting Recipes",
+    "description_zh": "BaseTools（基地工具）是面向我的世界(Minecraft)、木筏求生(Raft)、英灵神殿(Valheim)、雾锁王国(Enshrouded)、幻兽帕鲁(Palworld)、泰拉瑞亚(Terraria)的免费 3D 建筑工坊：直接说出你想造的城堡、木屋、古塔或木筏，实时生成可 360° 旋转的 3D 实体方块建筑、真实方块贴图逐层图纸、3×3 工作台配方图、图片转方块像素画、Raft 防鲨造船厂与 MC 铁砧最优附魔算法。",
+    "description_en": "BaseTools is a free 3D voxel building studio for Minecraft, Raft, Valheim, Enshrouded, Palworld, and Terraria. Describe a castle, cabin, pagoda, or raft to get a rotatable 3D textured building, layer-by-layer pixel blueprints, 3x3 crafting recipes, .mcfunction exports, image-to-block pixel art, Raft shipyard & optimal MC Anvil enchant calculator.",
+    "year": 2026
+  },
+  "tools": [
+    {
+      "id": "pixel-art",
+      "slug": "pixel-art",
+      "badge_zh": "上传任意图",
+      "badge_en": "Any Image",
+      "title_zh": "图片一键转真实 MC 方块像素画",
+      "title_en": "Image to Minecraft Block Pixel Art",
+      "short_zh": "拖进任意动漫、头像或照片，自动匹配真实 MC 方块像素纹理，统计每类方块组数并一键导出 .mcfunction 进游戏建墙。",
+      "short_en": "Drop any anime art, logo, or photo to match real Minecraft block textures, count stacks & export a ready-to-run .mcfunction wall.",
+      "seo_title_zh": "图片转我的世界方块像素画生成器 + .mcfunction 一键建墙导出 | BaseTools",
+      "seo_title_en": "Image to Minecraft Block Pixel Art & .mcfunction Generator | BaseTools",
+      "seo_desc_zh": "免费在线将任意照片或动漫图片转换成真实 Minecraft 方块像素画蓝图，支持生存易获取色板过滤、真实方块纹理预览、悬停看方块名、精准组数统计与 .mcfunction 脚本导出。",
+      "seo_desc_en": "Convert any photo or sprite into real Minecraft block pixel art in your browser with Survival-friendly palettes, real block textures, stack counts, and .mcfunction command export.",
+      "aeo_answer_zh": "将图片转换成 Minecraft 方块像素画时，通过人眼加权 RGB 色差算法把每个像素匹配到最接近的真实游戏方块（如石砖、橡木板、红色陶瓦、深板岩瓦、白羊毛），并可勾选“仅生存易获取方块”自动避开钻石块与金块。生成后可直接导出 .mcfunction 文件在游戏中一键建出整面像素墙。",
+      "aeo_answer_en": "Converting an image into Minecraft blocks matches every pixel via weighted RGB distance to authentic game blocks (Stone Bricks, Oak Planks, Red Terracotta, Deepslate, Wool). Toggle Survival-only palettes to avoid expensive Gold/Diamond blocks, and export a .mcfunction script to spawn the pixel wall in-game.",
+      "faqs_zh": [
+        {
+          "q": "上传的图片会传到服务器泄露隐私吗？",
+          "a": "完全不会。所有像素缩放、方块颜色匹配和指令生成都在你自己的浏览器本地完成，图片从不上传到任何服务器。"
+        },
+        {
+          "q": "导出的 .mcfunction 文件怎么在我的世界里使用？",
+          "a": "将下载的 .mcfunction 文件放入存档目录的 datapacks/自定义数据包/data/basetools/function/ 文件夹中，进游戏输入 /reload 后，站在空地运行 /function basetools:pixelart 即可瞬间生成整面像素墙。"
+        }
+      ],
+      "faqs_en": [
+        {
+          "q": "Is my uploaded image sent to any external server?",
+          "a": "Never. Image resizing, block color matching, and .mcfunction export run 100% locally inside your browser."
+        },
+        {
+          "q": "How do I spawn the exported .mcfunction file in Minecraft?",
+          "a": "Place the .mcfunction file inside your world's datapacks folder, run /reload in-game, then execute /function to build the wall at your feet."
+        }
+      ]
+    },
+    {
+      "id": "raft-planner",
+      "slug": "raft-planner",
+      "badge_zh": "像素贴图造船",
+      "badge_en": "Textured Shipyard",
+      "title_zh": "Raft 像素造船厂与防鲨/生物燃料规划",
+      "title_en": "Raft Textured Shipyard & Biofuel Planner",
+      "short_zh": "带真实木板、金属加固、收集网与引擎像素贴图。支持左右镜像对称画大船、一键外圈防鲨、生物燃料续航与 8 大剧情岛蓝图打卡。",
+      "short_en": "Paint with real Raft plank, armor, net & engine textures. Includes Mirror X symmetry, Undo, auto outer shark armor, biofuel math & 8-island tracker.",
+      "seo_title_zh": "Raft 木筏求生像素画板、外圈防鲨加固、生物燃料与 8 剧情岛蓝图清单 | BaseTools",
+      "seo_title_en": "Raft Layout Shipyard, Auto Shark Armor, Biofuel Calculator & Story Blueprint Tracker | BaseTools",
+      "seo_desc_zh": "可视化规划 Raft 木筏求生船体：真实木板/铁皮/收集网/引擎贴图，支持左右镜像对称画船、撤销、一键自动加固外圈防鲨地基、实时 6 引擎公式与生物燃料耗油计算，附 8 大剧情岛全蓝图进度清单。",
+      "seo_desc_en": "Design Raft ships with real pixel textures, Mirror X symmetry, Undo, automatic outer-perimeter shark armor, exact 6-engine & biofuel burn rates, plus an 8-story-island blueprint checklist.",
+      "aeo_answer_zh": "在《Raft（木筏求生）》中，1 台引擎推动 100 块底层地基（收集网不占额度），6 台引擎达上限可推无限面积；每罐生物燃料手塞燃烧 10 分钟，接油箱管道燃烧 12 分钟（1 台引擎 1 小时耗 5 罐）。防鲨鱼只需用 1 金属锭 + 2 钉子加固最外圈暴露在海水的地基即可保护全船。",
+      "aeo_answer_en": "In Raft, 1 Engine powers 100 bottom-layer foundations (nets excluded) and 6 Engines power unlimited size. Each Biofuel can burns for 10 min manually or 12 min via Fuel Tank pipes (5 cans/hour per engine). Armoring only the outermost water-exposed perimeter protects the entire raft from Bruce.",
+      "faqs_zh": [
+        {
+          "q": "收集网会占引擎的 100 块地基额度吗？",
+          "a": "不会。只有底层接触水面的地基计入引擎负载，收集网、二楼甲板与家具均不增加引擎负担。"
+        },
+        {
+          "q": "生物燃料接油箱管道和直接手塞有什么区别？",
+          "a": "实测经油箱和管道供油时，每罐生物燃料可供单台引擎连续运行 12 分钟（每小时 5 罐）；手动直接往引擎里塞则仅烧 10 分钟（每小时 6 罐），接管道更省蜂巢。"
+        }
+      ],
+      "faqs_en": [
+        {
+          "q": "Do Collection Nets count toward the 100-foundation engine limit?",
+          "a": "No. Only bottom-level floating foundations count; nets and upper floors add zero engine load."
+        },
+        {
+          "q": "Does piping Biofuel from a Fuel Tank save fuel?",
+          "a": "Yes! A piped Fuel Tank yields 12 minutes per Biofuel canister per engine (5 cans/hr) versus 10 minutes (6 cans/hr) when inserted manually."
+        }
+      ]
+    },
+    {
+      "id": "anvil-calc",
+      "slug": "anvil-calc",
+      "badge_zh": "防过于昂贵",
+      "badge_en": "No Too Expensive",
+      "title_zh": "MC 铁砧最优附魔合成顺序计算器",
+      "title_en": "Minecraft Optimal Anvil Enchant Order",
+      "short_zh": "选好装备和满级附魔书，算法自动算出最省经验、绝对不爆 39 级“过于昂贵”上限的铁砧二叉树合成步骤。",
+      "short_en": "Pick your gear and max enchant books—exact binary-tree DP computes the lowest-XP step-by-step Anvil order safely under the 39-level cap.",
+      "seo_title_zh": "Minecraft 铁砧最优附魔顺序计算器 — 彻底告别“过于昂贵”惩罚 | BaseTools",
+      "seo_title_en": "Minecraft Optimal Anvil Enchantment Order Calculator (Avoid Too Expensive!) | BaseTools",
+      "seo_desc_zh": "专门解决我的世界(Minecraft)满级神装在铁砧合成时提示“过于昂贵(Too Expensive!)”的问题：支持剑、镐、头盔、靴子、护腿、弓、鞘翅，精确计算二叉树合成顺序，自动排除冲突附魔并输出每步经验消耗。",
+      "seo_desc_en": "Never hit 'Too Expensive!' in Minecraft Survival again. Pick any sword, pickaxe, boots, helmet, or bow enchants to compute the provably optimal Anvil combining order under 39 levels.",
+      "aeo_answer_zh": "Minecraft 生存模式中铁砧单次操作上限为 39 级，超过 40 级就会提示“过于昂贵(Too Expensive!)”。因为每次操作都会按 2^n - 1 指数叠加累积惩罚，所以绝对不要把 6~7 本附魔书一本接一本往靴子/剑上拍，而应采用“二叉树两两先合书，再合到装备”的顺序，能把单步最高经验压到 30 级以内。",
+      "aeo_answer_en": "In Minecraft Survival, any Anvil operation costing 40+ levels is blocked as 'Too Expensive!'. Because Prior Work Penalty grows exponentially (2^n - 1 per use), combining books one-by-one onto boots or swords quickly hits the cap. Pairing books in a balanced binary tree keeps every single step safely under 39 levels.",
+      "faqs_zh": [
+        {
+          "q": "为什么靴子(Boots)最容易触发“过于昂贵”？",
+          "a": "因为靴子可以同时打保护 IV、摔落缓冲 IV、深海探索者 III、灵魂疾行 III、荆棘 III、耐久 III、经验修补共 7 条附魔，其中灵魂疾行与荆棘的倍率高达 4，一旦按顺序一本本拍在靴子上，第 6 本就会直接突破 40 级上限。"
+        },
+        {
+          "q": "左槽和右槽放反会影响经验消耗吗？",
+          "a": "会！本计算器每一步都明确标出了“左槽（目标物品）”和“右槽（牺牲书）”，铁砧消耗的是右槽物品的附魔价值加双方累积惩罚，请严格按步骤左右放置。"
+        }
+      ],
+      "faqs_en": [
+        {
+          "q": "Why do Boots hit 'Too Expensive!' more often than any other gear?",
+          "a": "God-tier Boots stack up to 7 enchantments including high-multiplier Soul Speed III and Thorns III. Combining them sequentially pushes the 6th/7th book past 40 levels unless you use a balanced binary tree."
+        },
+        {
+          "q": "Does Left Slot vs Right Slot order matter in the Anvil?",
+          "a": "Yes! The Anvil charges based on the Right (sacrifice) slot's enchantment cost plus both prior-work penalties. Follow the exact Left/Right slot labels in each step."
+        }
+      ]
+    },
+    {
+      "id": "server-calc",
+      "slug": "server-calc",
+      "badge_zh": "联机防坑",
+      "badge_en": "Co-op & Crash",
+      "title_zh": "联机服务器配置 & MC 报错离线秒查",
+      "title_en": "Co-op Server RAM & MC Crash Helper",
+      "short_zh": "诚实算清 MC/帕鲁/英灵神殿/雾锁王国/Raft 要不要租服、租几 G 内存，生成 Aikar 启动参数并秒查 MC 闪退代码。",
+      "short_en": "Honest RAM/CPU sizing for MC, Palworld, Valheim, Enshrouded & Raft (tells you Raft is free P2P!) plus instant local MC crash diagnostics.",
+      "seo_title_zh": "生存建造游戏联机服务器内存配置计算器 & MC 退出代码 1/-1 秒查 | BaseTools",
+      "seo_title_en": "Survival Co-op Server RAM Calculator & Minecraft Exit Code 1/-1 Crash Fixer | BaseTools",
+      "seo_desc_zh": "联机玩 Minecraft、幻兽帕鲁、英灵神殿、雾锁王国、Raft 需要多大内存服务器？一键估算 RAM 与 CPU、复制 MC Aikar 优化参数，内置 MC 退出代码 1 / -1 / Java 版本不对 / 缺前置 Mod 本地诊断。",
+      "seo_desc_en": "Calculate dedicated server RAM and CPU for Minecraft, Palworld, Valheim, Enshrouded, Terraria, and Raft—plus Aikar JVM flags and local Minecraft crash log diagnostics.",
+      "aeo_answer_zh": "生存建造联机避坑速查：Raft 是 Steam 房主直连根本无需租服务器；Valheim 4~8 人仅需 4~8 GB；雾锁王国满编 16 人约 6~8 GB；幻兽帕鲁极吃内存，4 人以上强烈建议 16 GB 起步并定时重启；MC 原版 4 人 4 GB 够用，150+ 大型模组包需 8~12 GB 与高单核主频 CPU。",
+      "aeo_answer_en": "Co-op server quick facts: Raft uses free Steam P2P (no server needed); Valheim runs on 4–8 GB; Enshrouded caps near 6–8 GB even at 16 players; Palworld needs 16 GB+ with daily restarts; Minecraft Vanilla needs 4 GB while 150+ modpacks need 8–12 GB and fast single-thread CPU.",
+      "faqs_zh": [
+        {
+          "q": "玩 Raft（木筏求生）需要花钱租服务器吗？",
+          "a": "完全不需要！Raft 官方自带 Steam 好友直连房主联机模式，不要花冤枉钱租云主机。"
+        },
+        {
+          "q": "MC 启动报错退出代码 1 怎么最快排查？",
+          "a": "把报错日志里的 Caused by 或退出代码粘贴到本页下方诊断框，优先核对 Java 版本（1.20.5+ 必须 Java 21，1.18~1.20.4 用 Java 17）和是否漏装前置模组。"
+        }
+      ],
+      "faqs_en": [
+        {
+          "q": "Do I need to rent a server for Raft?",
+          "a": "No—Raft uses native Steam P2P hosting directly from a friend's PC."
+        },
+        {
+          "q": "What is the fastest way to fix Minecraft Exit Code 1?",
+          "a": "Paste the 'Caused by' lines into the diagnostic box below. Top causes are wrong Java version (Java 21 for MC 1.20.5+), missing dependency mods, or outdated GPU drivers."
+        }
+      ]
+    }
+  ],
+  "games": [
+    {
+      "id": "minecraft",
+      "slug": "minecraft",
+      "name_zh": "我的世界 (Minecraft)",
+      "name_en": "Minecraft",
+      "short_zh": "3D 实体城堡/木屋/中式塔/信标神殿 · 3×3 合成图 · 图片转方块 · 铁砧附魔",
+      "short_en": "3D Castles, Villas, Pagodas & Beacons · 3x3 Recipes · Pixel Art · Anvil Solver",
+      "stack_size": 64,
+      "primary_widget": "architect",
+      "preset_template": "castle",
+      "preset_style": "medieval",
+      "hosting_type_zh": "独立开服 / 局域网联机",
+      "hosting_type_en": "Dedicated Server / LAN",
+      "aeo_summary_zh": "Minecraft 建筑工坊支持一句话生成 3D 实体城堡、木屋、古塔与精确 164 块满级 4 层信标神殿，自带真实方块贴图逐层图纸、3×3 工作台合成图与 .mcfunction 进游戏一键建造脚本，并附带防 39 级“过于昂贵”的铁砧最优附魔计算器。",
+      "aeo_summary_en": "Generate rotatable 3D Minecraft castles, survival cabins, pagodas, and exact 164-block 4-tier beacon shrines with textured layer blueprints, 3x3 crafting recipes, .mcfunction exports, and an optimal Anvil enchantment solver.",
+      "tips_zh": [
+        "点右侧材料表里任意方块（如石砖、书架、灯笼），下方立刻展示游戏同款 3×3 工作台合成图。",
+        "切换“2D 逐层贴图图纸”放副屏，每盖完一块点一下直接打绿勾，进度自动保存。",
+        "创造模式或服主可直接点“导出 .mcfunction”，进游戏把整座 3D 城堡一键刷出来！"
+      ],
+      "tips_en": [
+        "Click any material in the list (Stone Bricks, Bookshelf, Lantern) to view its visual 3x3 crafting grid.",
+        "Switch to 2D Textured Layer Blueprint on a second screen and click blocks as you place them.",
+        "In Creative or OP mode, click Export .mcfunction to spawn the exact 3D building in-game."
+      ]
+    },
+    {
+      "id": "raft",
+      "slug": "raft",
+      "name_zh": "木筏求生 (Raft)",
+      "name_en": "Raft",
+      "short_zh": "真实像素木筏造船厂 · 镜像画船 · 外圈防鲨 · 生物燃料 · 8大剧情岛打卡",
+      "short_en": "Textured Raft Shipyard · Mirror X · Outer Shark Armor · Biofuel & 8 Islands",
+      "stack_size": 20,
+      "primary_widget": "raft",
+      "preset_template": "raft_boat",
+      "preset_style": "oak",
+      "hosting_type_zh": "Steam 好友直连（免租服）",
+      "hosting_type_en": "Steam P2P (Free, No Server)",
+      "aeo_summary_zh": "Raft 像素造船厂遵循官方精确数值：1 引擎推 100 格底层地基（收集网不占额度）、6 引擎上限无限推；生物燃料手塞 10 分钟/罐、油箱管道 12 分钟/罐；只加固最外圈临海地基即可彻底防鲨鱼。",
+      "aeo_summary_en": "Plan Raft ships with exact mechanics: 100 foundations per engine (nets excluded), 6-engine unlimited cap, 12 min/can piped biofuel, and outer-perimeter-only shark armor.",
+      "tips_zh": [
+        "默认开启“左右镜像对称画船”，只需画左半边船体，右半边自动完美对称生成。",
+        "画完后点“一键外圈加固 + 撤除内圈浪费”，能省下大量金属锭和钉子。",
+        "底部内置 8 大剧情岛屿解锁顺序和核心蓝图清单，通关打勾自动保存。"
+      ],
+      "tips_en": [
+        "Mirror X symmetry is ON by default so you can paint symmetrical ships in half the time.",
+        "Click Auto-Armor & Strip Inner Waste to protect your whole hull with minimum Metal Ingots.",
+        "Track all 8 story islands and major blueprint unlocks in the saved checklist below."
+      ]
+    },
+    {
+      "id": "valheim",
+      "slug": "valheim",
+      "name_zh": "英灵神殿 (Valheim)",
+      "name_en": "Valheim",
+      "short_zh": "3D 维京木屋与圆形石堡 · 50/组堆叠 · 4~8G 轻量联机配置",
+      "short_en": "3D Viking Cabins & Round Forts · 50/stack · 4–8 GB Server Sizing",
+      "stack_size": 50,
+      "primary_widget": "architect",
+      "preset_template": "house",
+      "preset_style": "oak",
+      "hosting_type_zh": "独立开服（4~8 GB RAM）",
+      "hosting_type_en": "Dedicated Server (4–8 GB RAM)",
+      "aeo_summary_zh": "Valheim（英灵神殿）建造需兼顾坡顶排烟与承重结构：先铺石头基底再立原木立柱与坡顶屋檐，木材/石材每组 50 个，独立服务器 4~8 人通常只需 4~8 GB 内存。",
+      "aeo_summary_en": "Valheim builds rely on grounded foundations, timber framing, roof pitch, and smoke vents. Wood/stone stack to 50 and 4–8 player dedicated servers run smoothly on 4–8 GB RAM.",
+      "tips_zh": [
+        "直接点“播放逐层盖楼”，照着先地基→立柱→墙体→坡顶的顺序盖，完美契合承重逻辑。",
+        "后期高塔可切换风格为“经典中世纪石砖”并搭配铁木梁加强顶层承重。"
+      ],
+      "tips_en": [
+        "Hit Animate Build to follow foundation → pillar → wall → pitched roof order naturally.",
+        "Switch to Stone or Watchtower templates when designing late-game stone fortresses."
+      ]
+    },
+    {
+      "id": "enshrouded",
+      "slug": "enshrouded",
+      "name_zh": "雾锁王国 (Enshrouded)",
+      "name_en": "Enshrouded",
+      "short_zh": "3D 深板岩暗黑城堡与体素要塞 · 100/组 · 6~8G 高效开服",
+      "short_en": "3D Dark Voxel Castles · 100/stack · Efficient 6–8 GB Server",
+      "stack_size": 100,
+      "primary_widget": "architect",
+      "preset_template": "castle",
+      "preset_style": "dark",
+      "hosting_type_zh": "独立开服（6~8 GB RAM）",
+      "hosting_type_en": "Dedicated Server (6–8 GB RAM)",
+      "aeo_summary_zh": "Enshrouded（雾锁王国）体素引擎非常适合建造中世纪暗黑城堡与哥特高塔（4级灵火祭坛最大覆盖 160×160×160 体素），服务端内存优化极佳，16 人满编约 6~8 GB 内存。",
+      "aeo_summary_en": "Enshrouded's fine voxel engine shines with dark castles and towers inside Flame Altar zones (up to 160³ voxels), while dedicated servers stay around 6–8 GB RAM.",
+      "tips_zh": [
+        "在上方风格切换“暗黑深板岩”或“经典中世纪石砖”，立刻预览城堡 360° 实体外观。",
+        "动工前先升级灵火祭坛边界，防止角塔或护城河超出保护区。"
+      ],
+      "tips_en": [
+        "Toggle Dark Deepslate or Medieval Stone styles to preview 360° voxel castle exteriors.",
+        "Upgrade your Flame Altar range first so corner towers stay safely inside the zone."
+      ]
+    },
+    {
+      "id": "palworld",
+      "slug": "palworld",
+      "name_zh": "幻兽帕鲁 (Palworld)",
+      "name_en": "Palworld",
+      "short_zh": "3D 据点哨塔与城堡规划 · 16G+ 防崩开服建议",
+      "short_en": "3D Base Watchtowers & Keeps · 16 GB+ Crash-Proof Server Guide",
+      "stack_size": 9999,
+      "primary_widget": "architect",
+      "preset_template": "watchtower",
+      "preset_style": "medieval",
+      "hosting_type_zh": "独立开服（建议 16 GB+）",
+      "hosting_type_en": "Dedicated Server (16 GB+ Rec.)",
+      "aeo_summary_zh": "Palworld（幻兽帕鲁）基地需围绕圆形帕鲁终端规划立体多层空间并留足 3 格宽通道防止大体型帕鲁卡死；多人长期联机服非常吃内存，建议 16 GB 起步并定时重启。",
+      "aeo_summary_en": "Plan Palworld bases vertically around the circular Palbox with wide 3-tile corridors for large Pals. Persistent co-op servers strongly recommend 16 GB+ RAM and daily restarts.",
+      "tips_zh": [
+        "把住宅/观景塔和生产流水线上下分层建造，能大幅提高帕鲁终端圆形区域的空间利用率。",
+        "开服前先去“联机开服”工具估算真实内存，避免 8 GB 后期 OOM 崩档。"
+      ],
+      "tips_en": [
+        "Build vertically with wide walkways inside the Palbox circle so large Pals never jam.",
+        "Size your RAM in the Server tool before launching—8 GB often crashes in late game."
+      ]
+    },
+    {
+      "id": "terraria",
+      "slug": "terraria",
+      "name_zh": "泰拉瑞亚 (Terraria)",
+      "name_en": "Terraria",
+      "short_zh": "图片一键转 2D 像素方块墙 · 中式古塔剖面 · 2~4G 超轻量联机",
+      "short_en": "Image-to-Pixel Wall Art · Oriental Pagoda Silhouettes · 2–4 GB Server",
+      "stack_size": 9999,
+      "primary_widget": "pixel-art",
+      "preset_template": "pagoda",
+      "preset_style": "oriental",
+      "hosting_type_zh": "独立开服 / Steam 直连 (2~4 GB)",
+      "hosting_type_en": "Dedicated / Steam Co-op (2–4 GB)",
+      "aeo_summary_zh": "Terraria（泰拉瑞亚）是 2D 像素建筑神作：直接用图片转像素方块蓝图做巨型基地背景墙或 NPC 晶塔小镇，大多数方块每组堆叠 9,999，原版联机仅需 2 GB 内存。",
+      "aeo_summary_en": "Terraria excels at 2D pixel art walls and themed Pylon towns. Blocks stack to 9,999, and vanilla co-op servers run effortlessly on 2 GB RAM.",
+      "tips_zh": [
+        "上传你喜欢的动漫像素图或头像，直接转换成 2D 方块网格照着砌背景墙或像素雕像。",
+        "用锤子把外围转角方块敲成斜坡，像素画和屋檐线条立刻丝滑。"
+      ],
+      "tips_en": [
+        "Upload any sprite or photo to generate a clean 2D block mosaic for base murals.",
+        "Hammer outer block corners into slopes to smooth pixel-art curves and roofs."
+      ]
+    }
+  ]
+}

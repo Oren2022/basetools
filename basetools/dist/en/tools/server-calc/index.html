@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Survival Co-op Server RAM Calculator &amp; Minecraft Exit Code 1/-1 Crash Fixer | BaseTools</title>
+  <meta name="description" content="Calculate dedicated server RAM and CPU for Minecraft, Palworld, Valheim, Enshrouded, Terraria, and Raft—plus Aikar JVM flags and local Minecraft crash log diagnostics.">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <link rel="canonical" href="https://basetools.pages.dev/en/tools/server-calc/">
+  <link rel="alternate" hreflang="zh-CN" href="https://basetools.pages.dev/tools/server-calc/">
+  <link rel="alternate" hreflang="en" href="https://basetools.pages.dev/en/tools/server-calc/">
+  <link rel="alternate" hreflang="x-default" href="https://basetools.pages.dev/en/tools/server-calc/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="BaseTools">
+  <meta property="og:title" content="Survival Co-op Server RAM Calculator &amp; Minecraft Exit Code 1/-1 Crash Fixer | BaseTools">
+  <meta property="og:description" content="Calculate dedicated server RAM and CPU for Minecraft, Palworld, Valheim, Enshrouded, Terraria, and Raft—plus Aikar JVM flags and local Minecraft crash log diagnostics.">
+  <meta property="og:url" content="https://basetools.pages.dev/en/tools/server-calc/">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Survival Co-op Server RAM Calculator &amp; Minecraft Exit Code 1/-1 Crash Fixer | BaseTools">
+  <meta name="twitter:description" content="Calculate dedicated server RAM and CPU for Minecraft, Palworld, Valheim, Enshrouded, Terraria, and Raft—plus Aikar JVM flags and local Minecraft crash log diagnostics.">
+  <link rel="icon" type="image/svg+xml" href="../../../assets/favicon.svg">
+  <link rel="stylesheet" href="../../../assets/main.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Co-op Server RAM & MC Crash Helper", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web Browser", "url": "https://basetools.pages.dev/en/tools/server-calc/", "description": "Calculate dedicated server RAM and CPU for Minecraft, Palworld, Valheim, Enshrouded, Terraria, and Raft—plus Aikar JVM flags and local Minecraft crash log diagnostics.", "inLanguage": "en", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do I need to rent a server for Raft?", "acceptedAnswer": {"@type": "Answer", "text": "No—Raft uses native Steam P2P hosting directly from a friend's PC."}}, {"@type": "Question", "name": "What is the fastest way to fix Minecraft Exit Code 1?", "acceptedAnswer": {"@type": "Answer", "text": "Paste the 'Caused by' lines into the diagnostic box below. Top causes are wrong Java version (Java 21 for MC 1.20.5+), missing dependency mods, or outdated GPU drivers."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "BaseTools", "item": "https://basetools.pages.dev/en/"}, {"@type": "ListItem", "position": 2, "name": "Co-op Server RAM & MC Crash Helper", "item": "https://basetools.pages.dev/en/tools/server-calc/"}]}</script>
+</head>
+<body id="top">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../../../en/">
+        <span class="brand-mark" aria-hidden="true">BT</span>
+        <span>BaseTools</span>
+        <span class="brand-sub">3D Builder</span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-link" href="../../../en/">3D Studio</a>
+<a class="nav-link" href="../../../en/tools/pixel-art/">Pixel Art</a>
+<a class="nav-link" href="../../../en/tools/raft-planner/">Raft Ship</a>
+<a class="nav-link" href="../../../en/tools/anvil-calc/">Anvil Opt</a>
+<a class="nav-link active" href="../../../en/tools/server-calc/">Server/Fix</a>
+      </nav>
+      <div class="header-actions">
+        <a class="icon-btn" href="../../../tools/server-calc/" hreflang="zh-CN">中文</a>
+        <button type="button" class="icon-btn" id="theme-toggle">Light</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      
+<nav class="breadcrumb" aria-label="Breadcrumb">
+  <a href="../../../en/">3D Studio</a>
+  <span>/</span>
+  <span>Co-op Server RAM &amp; MC Crash Helper</span>
+</nav>
+
+<h1 style="margin:0 0 12px;font-size:clamp(1.5rem,3vw,2.05rem)">Co-op Server RAM &amp; MC Crash Helper</h1>
+
+<div class="aeo-box">
+  <div class="aeo-label">Direct Formula & Answer</div>
+  <p>Co-op server quick facts: Raft uses free Steam P2P (no server needed); Valheim runs on 4–8 GB; Enshrouded caps near 6–8 GB even at 16 players; Palworld needs 16 GB+ with daily restarts; Minecraft Vanilla needs 4 GB while 150+ modpacks need 8–12 GB and fast single-thread CPU.</p>
+</div>
+
+
+<section id="server-app">
+  <div class="tool-shell">
+    <div class="panel">
+      <h2>Co-op Session Specs</h2>
+      <div class="control-group">
+        <label for="sv-game">Survival Game</label>
+        <select id="sv-game">
+          <option value="mc_java">Minecraft Java (Vanilla / Modded)</option>
+          <option value="mc_bedrock">Minecraft Bedrock</option>
+          <option value="raft">Raft</option>
+          <option value="palworld">Palworld</option>
+          <option value="enshrouded">Enshrouded</option>
+          <option value="valheim">Valheim</option>
+          <option value="terraria">Terraria / tModLoader</option>
+        </select>
+      </div>
+      <div class="control-group">
+        <label for="sv-players"><span>Concurrent Players</span><strong id="sv-players-val">6</strong></label>
+        <input id="sv-players" type="range" min="1" max="32" step="1" value="6">
+      </div>
+      <div class="control-group" id="sv-mods-wrap">
+        <label for="sv-mods"><span>Mod / Plugin Count</span><strong id="sv-mods-val">40</strong></label>
+        <input id="sv-mods" type="range" min="0" max="300" step="5" value="40">
+      </div>
+      <div class="control-group">
+        <label for="sv-age">World Age</label>
+        <select id="sv-age">
+          <option value="fresh">Fresh World</option>
+          <option value="mid" selected>Mid-Late Multi-Base</option>
+          <option value="mega">Long-Term Mega World</option>
+        </select>
+      </div>
+    </div>
+
+    <div>
+      <div id="sv-verdict" class="notice"></div>
+      <div class="stat-grid">
+        <div class="stat-card">
+          <div class="stat-label">Recommended RAM</div>
+          <div class="stat-value" id="sv-ram">6 GB RAM</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">CPU Spec</div>
+          <div class="stat-value" style="font-size:0.98rem" id="sv-cpu">2–4 vCPU</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Storage</div>
+          <div class="stat-value" style="font-size:0.98rem" id="sv-disk">20 GB SSD</div>
+        </div>
+      </div>
+
+      <div class="panel" style="margin-bottom:16px">
+        <h3>Game-Specific Hosting Tips</h3>
+        <ul id="sv-tips" style="margin:0;padding-left:20px;color:var(--text-muted);display:grid;gap:8px;font-size:0.92rem"></ul>
+      </div>
+
+      <div class="panel" id="sv-jvm-wrap">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px">
+          <h3 style="margin:0">Optimized Minecraft JVM Flags</h3>
+          <button type="button" class="btn btn-sm btn-primary" id="sv-jvm-copy">Copy Flags</button>
+        </div>
+        <textarea id="sv-jvm-code" rows="3" readonly class="mono" style="font-size:0.82rem"></textarea>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel" style="margin-top:24px">
+    <h2>Local Minecraft Exit Code & Crash Helper</h2>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px">
+      <button type="button" class="btn btn-sm" data-crash-sample="Process crashed with exit code 1">Exit Code 1</button>
+      <button type="button" class="btn btn-sm" data-crash-sample="Exit Code: -1">Exit Code -1</button>
+      <button type="button" class="btn btn-sm" data-crash-sample="java.lang.UnsupportedClassVersionError: class file version 65">Java Version Mismatch</button>
+      <button type="button" class="btn btn-sm" data-crash-sample="java.lang.OutOfMemoryError: Java heap space">OutOfMemoryError</button>
+      <button type="button" class="btn btn-sm" data-crash-sample="Missing or unsupported mandatory dependencies: fabric-api">Missing Mod Dependency</button>
+      <button type="button" class="btn btn-sm" data-crash-sample="GLFW error 65542: WGL: The driver does not appear to support OpenGL">GLFW 65542 / GPU</button>
+      <button type="button" class="btn btn-sm" data-crash-sample="MixinApplyError: spongepowered.asm.mixin">Mixin Conflict</button>
+    </div>
+    <textarea id="mc-crash-input" rows="4" class="mono" placeholder="Paste crash log lines here..."></textarea>
+    <div id="mc-crash-result" style="margin-top:12px"></div>
+  </div>
+</section>
+
+
+<section aria-label="Frequently Asked Questions"><div class="section-head"><h2>Frequently Asked Questions</h2></div><div class="faq-list"><details class="faq-item"><summary>Do I need to rent a server for Raft?</summary><p>No—Raft uses native Steam P2P hosting directly from a friend&#x27;s PC.</p></details>
+<details class="faq-item"><summary>What is the fastest way to fix Minecraft Exit Code 1?</summary><p>Paste the &#x27;Caused by&#x27; lines into the diagnostic box below. Top causes are wrong Java version (Java 21 for MC 1.20.5+), missing dependency mods, or outdated GPU drivers.</p></details></div></section>
+
+<aside class="support-strip" aria-label="About BaseTools">
+  <div>
+    <strong>Zero Popups · 100% Free · Instant Client-Side Studio</strong>
+    <p>Every 3D building, crafting recipe, pixel-art mosaic, and anvil solver runs directly in your browser. Press Ctrl+D to bookmark!</p>
+  </div>
+  <a class="btn btn-sm" href="#top">Back to Top</a>
+</aside>
+
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong>BaseTools</strong> — AI Prompt-to-3D Voxel Buildings, Textured Blueprints &amp; 3×3 Crafting Recipes
+        <div style="margin-top:6px">© 2026 BaseTools · Prompt-to-3D Voxel Studio · No Login · Fast Static</div>
+        <div style="margin-top:4px;font-size:0.78rem;opacity:0.78">Disclaimer: Unofficial fan utility with original procedural pixel icons. Not affiliated with or endorsed by Mojang, Microsoft, or Redbeet Interactive.</div>
+      </div>
+      <div class="footer-links">
+        <a href="../../../en/games/minecraft/">Minecraft</a>
+<a href="../../../en/games/raft/">Raft</a>
+<a href="../../../en/games/valheim/">Valheim</a>
+<a href="../../../en/games/enshrouded/">Enshrouded</a>
+<a href="../../../en/games/palworld/">Palworld</a>
+<a href="../../../en/games/terraria/">Terraria</a>
+        <a href="../../../llms.txt">llms.txt</a>
+        <a href="../../../sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../../../assets/core.js" defer></script>
+  <script src="../../../assets/server-calc.js" defer></script>
+
+</body>
+</html>

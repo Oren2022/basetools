@@ -1,0 +1,31 @@
+# BaseTools (基地工具)
+
+> AI Prompt-to-3D Voxel Buildings, Textured Blueprints & 3×3 Crafting Recipes / 说句话生成任意 3D 实体方块建筑、游戏贴图图纸与 3×3 合成配方
+
+## Flagship Studio
+- **3D Voxel Building Architect** (3D 实体建筑工坊): https://basetools.pages.dev/en/ | https://basetools.pages.dev/
+  - Prompt-to-3D rotatable voxel buildings (Castles, Survival Villas, Pagodas, 164-Block Beacon Shrines, Round Watchtowers, Raft Yachts), textured 2D layer blueprints, authentic 3x3 crafting grid recipes, and downloadable .mcfunction scripts.
+
+## Companion Tools
+- **Image to Minecraft Block Pixel Art** (图片一键转真实 MC 方块像素画): https://basetools.pages.dev/en/tools/pixel-art/ | https://basetools.pages.dev/tools/pixel-art/
+  - Key Fact: Converting an image into Minecraft blocks matches every pixel via weighted RGB distance to authentic game blocks (Stone Bricks, Oak Planks, Red Terracotta, Deepslate, Wool). Toggle Survival-only palettes to avoid expensive Gold/Diamond blocks, and export a .mcfunction script to spawn the pixel wall in-game.
+- **Raft Textured Shipyard & Biofuel Planner** (Raft 像素造船厂与防鲨/生物燃料规划): https://basetools.pages.dev/en/tools/raft-planner/ | https://basetools.pages.dev/tools/raft-planner/
+  - Key Fact: In Raft, 1 Engine powers 100 bottom-layer foundations (nets excluded) and 6 Engines power unlimited size. Each Biofuel can burns for 10 min manually or 12 min via Fuel Tank pipes (5 cans/hour per engine). Armoring only the outermost water-exposed perimeter protects the entire raft from Bruce.
+- **Minecraft Optimal Anvil Enchant Order** (MC 铁砧最优附魔合成顺序计算器): https://basetools.pages.dev/en/tools/anvil-calc/ | https://basetools.pages.dev/tools/anvil-calc/
+  - Key Fact: In Minecraft Survival, any Anvil operation costing 40+ levels is blocked as 'Too Expensive!'. Because Prior Work Penalty grows exponentially (2^n - 1 per use), combining books one-by-one onto boots or swords quickly hits the cap. Pairing books in a balanced binary tree keeps every single step safely under 39 levels.
+- **Co-op Server RAM & MC Crash Helper** (联机服务器配置 & MC 报错离线秒查): https://basetools.pages.dev/en/tools/server-calc/ | https://basetools.pages.dev/tools/server-calc/
+  - Key Fact: Co-op server quick facts: Raft uses free Steam P2P (no server needed); Valheim runs on 4–8 GB; Enshrouded caps near 6–8 GB even at 16 players; Palworld needs 16 GB+ with daily restarts; Minecraft Vanilla needs 4 GB while 150+ modpacks need 8–12 GB and fast single-thread CPU.
+
+## Supported Games
+- **Minecraft** (我的世界 (Minecraft)): https://basetools.pages.dev/en/games/minecraft/ | https://basetools.pages.dev/games/minecraft/
+  - Summary: Generate rotatable 3D Minecraft castles, survival cabins, pagodas, and exact 164-block 4-tier beacon shrines with textured layer blueprints, 3x3 crafting recipes, .mcfunction exports, and an optimal Anvil enchantment solver.
+- **Raft** (木筏求生 (Raft)): https://basetools.pages.dev/en/games/raft/ | https://basetools.pages.dev/games/raft/
+  - Summary: Plan Raft ships with exact mechanics: 100 foundations per engine (nets excluded), 6-engine unlimited cap, 12 min/can piped biofuel, and outer-perimeter-only shark armor.
+- **Valheim** (英灵神殿 (Valheim)): https://basetools.pages.dev/en/games/valheim/ | https://basetools.pages.dev/games/valheim/
+  - Summary: Valheim builds rely on grounded foundations, timber framing, roof pitch, and smoke vents. Wood/stone stack to 50 and 4–8 player dedicated servers run smoothly on 4–8 GB RAM.
+- **Enshrouded** (雾锁王国 (Enshrouded)): https://basetools.pages.dev/en/games/enshrouded/ | https://basetools.pages.dev/games/enshrouded/
+  - Summary: Enshrouded's fine voxel engine shines with dark castles and towers inside Flame Altar zones (up to 160³ voxels), while dedicated servers stay around 6–8 GB RAM.
+- **Palworld** (幻兽帕鲁 (Palworld)): https://basetools.pages.dev/en/games/palworld/ | https://basetools.pages.dev/games/palworld/
+  - Summary: Plan Palworld bases vertically around the circular Palbox with wide 3-tile corridors for large Pals. Persistent co-op servers strongly recommend 16 GB+ RAM and daily restarts.
+- **Terraria** (泰拉瑞亚 (Terraria)): https://basetools.pages.dev/en/games/terraria/ | https://basetools.pages.dev/games/terraria/
+  - Summary: Terraria excels at 2D pixel art walls and themed Pylon towns. Blocks stack to 9,999, and vanilla co-op servers run effortlessly on 2 GB RAM.

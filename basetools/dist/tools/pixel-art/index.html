@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>图片转我的世界方块像素画生成器 + .mcfunction 一键建墙导出 | BaseTools</title>
+  <meta name="description" content="免费在线将任意照片或动漫图片转换成真实 Minecraft 方块像素画蓝图，支持生存易获取色板过滤、真实方块纹理预览、悬停看方块名、精准组数统计与 .mcfunction 脚本导出。">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <link rel="canonical" href="https://basetools.pages.dev/tools/pixel-art/">
+  <link rel="alternate" hreflang="zh-CN" href="https://basetools.pages.dev/tools/pixel-art/">
+  <link rel="alternate" hreflang="en" href="https://basetools.pages.dev/en/tools/pixel-art/">
+  <link rel="alternate" hreflang="x-default" href="https://basetools.pages.dev/en/tools/pixel-art/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="BaseTools">
+  <meta property="og:title" content="图片转我的世界方块像素画生成器 + .mcfunction 一键建墙导出 | BaseTools">
+  <meta property="og:description" content="免费在线将任意照片或动漫图片转换成真实 Minecraft 方块像素画蓝图，支持生存易获取色板过滤、真实方块纹理预览、悬停看方块名、精准组数统计与 .mcfunction 脚本导出。">
+  <meta property="og:url" content="https://basetools.pages.dev/tools/pixel-art/">
+  <meta property="og:locale" content="zh_CN">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="图片转我的世界方块像素画生成器 + .mcfunction 一键建墙导出 | BaseTools">
+  <meta name="twitter:description" content="免费在线将任意照片或动漫图片转换成真实 Minecraft 方块像素画蓝图，支持生存易获取色板过滤、真实方块纹理预览、悬停看方块名、精准组数统计与 .mcfunction 脚本导出。">
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <link rel="stylesheet" href="../../assets/main.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "图片一键转真实 MC 方块像素画", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web Browser", "url": "https://basetools.pages.dev/tools/pixel-art/", "description": "免费在线将任意照片或动漫图片转换成真实 Minecraft 方块像素画蓝图，支持生存易获取色板过滤、真实方块纹理预览、悬停看方块名、精准组数统计与 .mcfunction 脚本导出。", "inLanguage": "zh-CN", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "上传的图片会传到服务器泄露隐私吗？", "acceptedAnswer": {"@type": "Answer", "text": "完全不会。所有像素缩放、方块颜色匹配和指令生成都在你自己的浏览器本地完成，图片从不上传到任何服务器。"}}, {"@type": "Question", "name": "导出的 .mcfunction 文件怎么在我的世界里使用？", "acceptedAnswer": {"@type": "Answer", "text": "将下载的 .mcfunction 文件放入存档目录的 datapacks/自定义数据包/data/basetools/function/ 文件夹中，进游戏输入 /reload 后，站在空地运行 /function basetools:pixelart 即可瞬间生成整面像素墙。"}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "BaseTools", "item": "https://basetools.pages.dev/"}, {"@type": "ListItem", "position": 2, "name": "图片一键转真实 MC 方块像素画", "item": "https://basetools.pages.dev/tools/pixel-art/"}]}</script>
+</head>
+<body id="top">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../../">
+        <span class="brand-mark" aria-hidden="true">BT</span>
+        <span>BaseTools</span>
+        <span class="brand-sub">基地工具</span>
+      </a>
+      <nav class="main-nav" aria-label="主导航">
+        <a class="nav-link" href="../../">3D 工坊</a>
+<a class="nav-link active" href="../../tools/pixel-art/">图片转方块</a>
+<a class="nav-link" href="../../tools/raft-planner/">Raft 造船</a>
+<a class="nav-link" href="../../tools/anvil-calc/">铁砧附魔</a>
+<a class="nav-link" href="../../tools/server-calc/">开服/报错</a>
+      </nav>
+      <div class="header-actions">
+        <a class="icon-btn" href="../../en/tools/pixel-art/" hreflang="en">EN</a>
+        <button type="button" class="icon-btn" id="theme-toggle">浅色</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      
+<nav class="breadcrumb" aria-label="Breadcrumb">
+  <a href="../../">3D 建筑工坊</a>
+  <span>/</span>
+  <span>图片一键转真实 MC 方块像素画</span>
+</nav>
+
+<h1 style="margin:0 0 12px;font-size:clamp(1.5rem,3vw,2.05rem)">图片一键转真实 MC 方块像素画</h1>
+
+<div class="aeo-box">
+  <div class="aeo-label">一句话核心规律（AEO 速查）</div>
+  <p>将图片转换成 Minecraft 方块像素画时，通过人眼加权 RGB 色差算法把每个像素匹配到最接近的真实游戏方块（如石砖、橡木板、红色陶瓦、深板岩瓦、白羊毛），并可勾选“仅生存易获取方块”自动避开钻石块与金块。生成后可直接导出 .mcfunction 文件在游戏中一键建出整面像素墙。</p>
+</div>
+
+
+<section id="pixelart-app" class="tool-shell">
+  <div class="panel">
+    <h2>上传图片或选内置示例</h2>
+
+    <div class="control-group">
+      <label for="pa-file">选择任意图片（动漫/头像/照片，不上传服务器）</label>
+      <input id="pa-file" type="file" accept="image/*" style="padding:8px">
+    </div>
+
+    <div class="control-group">
+      <label>一键试玩内置像素图</label>
+      <div style="display:grid;gap:7px">
+        <button type="button" class="btn btn-sm" data-pa-demo="creeper">示例 1：经典苦力怕像素墙</button>
+        <button type="button" class="btn btn-sm" data-pa-demo="sword">示例 2：钻石剑像素画</button>
+        <button type="button" class="btn btn-sm" data-pa-demo="shinobi">示例 3：木叶风格忍者徽章</button>
+      </div>
+    </div>
+
+    <div class="control-group">
+      <label for="pa-width"><span>目标像素墙宽度 (格)</span><strong id="pa-width-val">24</strong></label>
+      <input id="pa-width" type="range" min="16" max="56" step="2" value="24">
+    </div>
+
+    <div class="control-group">
+      <label style="justify-content:flex-start;gap:8px;cursor:pointer">
+        <input id="pa-survival-only" type="checkbox">
+        <span>仅使用生存易获取方块（避开金块/钻石块）</span>
+      </label>
+    </div>
+
+    <div class="row-2" style="margin-top:14px">
+      <button type="button" class="btn" id="pa-export-png">保存图纸 PNG</button>
+      <button type="button" class="btn btn-primary" id="pa-export-mc">导出 .mcfunction</button>
+    </div>
+
+    <h3 style="margin:18px 0 8px">真实方块备料表</h3>
+    <div id="pa-materials" style="max-height:320px;overflow-y:auto"></div>
+  </div>
+
+  <div>
+    <div class="stat-grid">
+      <div class="stat-card">
+        <div class="stat-label">像素墙尺寸 (宽×高)</div>
+        <div class="stat-value" id="pa-stat-size">24 × 24</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">总计真实方块数</div>
+        <div class="stat-value" id="pa-stat-total">0</div>
+      </div>
+    </div>
+
+    <div class="canvas-stage">
+      <div class="canvas-wrap">
+        <canvas id="pa-canvas" class="grid-canvas" aria-label="真实 MC 方块纹理像素画预览"></canvas>
+      </div>
+      <div id="pa-hover" style="font-size:0.84rem;color:var(--text-muted);text-align:center">
+        把鼠标移到画面任意一格，立刻显示对应的真实 Minecraft 方块名与 ID！
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section aria-label="常见问题解答 (FAQ)"><div class="section-head"><h2>常见问题解答 (FAQ)</h2></div><div class="faq-list"><details class="faq-item"><summary>上传的图片会传到服务器泄露隐私吗？</summary><p>完全不会。所有像素缩放、方块颜色匹配和指令生成都在你自己的浏览器本地完成，图片从不上传到任何服务器。</p></details>
+<details class="faq-item"><summary>导出的 .mcfunction 文件怎么在我的世界里使用？</summary><p>将下载的 .mcfunction 文件放入存档目录的 datapacks/自定义数据包/data/basetools/function/ 文件夹中，进游戏输入 /reload 后，站在空地运行 /function basetools:pixelart 即可瞬间生成整面像素墙。</p></details></div></section>
+
+<aside class="support-strip" aria-label="支持说明">
+  <div>
+    <strong>零弹窗 · 永久免费 · 纯浏览器本地运行</strong>
+    <p>BaseTools 所有 3D 渲染、图片转方块和合成算法都在你电脑/手机本地秒算，无需登录。觉得顺手按 Ctrl+D 收藏分享给联机队友！</p>
+  </div>
+  <a class="btn btn-sm" href="#top">回到顶部</a>
+</aside>
+
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong>BaseTools · 基地工具</strong> — 说句话生成任意 3D 实体方块建筑、游戏贴图图纸与 3×3 合成配方
+        <div style="margin-top:6px">© 2026 BaseTools · 说句话生成 3D 实体方块建筑 · 零登录纯静态</div>
+        <div style="margin-top:4px;font-size:0.78rem;opacity:0.78">声明：本站为玩家自制工具与原创代码像素图示，非 Mojang / Microsoft / Redbeet Interactive 等官方产品，与各游戏厂商无隶属关系。</div>
+      </div>
+      <div class="footer-links">
+        <a href="../../games/minecraft/">我的世界 (Minecraft)</a>
+<a href="../../games/raft/">木筏求生 (Raft)</a>
+<a href="../../games/valheim/">英灵神殿 (Valheim)</a>
+<a href="../../games/enshrouded/">雾锁王国 (Enshrouded)</a>
+<a href="../../games/palworld/">幻兽帕鲁 (Palworld)</a>
+<a href="../../games/terraria/">泰拉瑞亚 (Terraria)</a>
+        <a href="../../llms.txt">llms.txt</a>
+        <a href="../../sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../../assets/core.js" defer></script>
+  <script src="../../assets/textures.js" defer></script>
+  <script src="../../assets/pixel-art.js" defer></script>
+
+</body>
+</html>

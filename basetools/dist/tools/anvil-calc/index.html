@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Minecraft 铁砧最优附魔顺序计算器 — 彻底告别“过于昂贵”惩罚 | BaseTools</title>
+  <meta name="description" content="专门解决我的世界(Minecraft)满级神装在铁砧合成时提示“过于昂贵(Too Expensive!)”的问题：支持剑、镐、头盔、靴子、护腿、弓、鞘翅，精确计算二叉树合成顺序，自动排除冲突附魔并输出每步经验消耗。">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <link rel="canonical" href="https://basetools.pages.dev/tools/anvil-calc/">
+  <link rel="alternate" hreflang="zh-CN" href="https://basetools.pages.dev/tools/anvil-calc/">
+  <link rel="alternate" hreflang="en" href="https://basetools.pages.dev/en/tools/anvil-calc/">
+  <link rel="alternate" hreflang="x-default" href="https://basetools.pages.dev/en/tools/anvil-calc/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="BaseTools">
+  <meta property="og:title" content="Minecraft 铁砧最优附魔顺序计算器 — 彻底告别“过于昂贵”惩罚 | BaseTools">
+  <meta property="og:description" content="专门解决我的世界(Minecraft)满级神装在铁砧合成时提示“过于昂贵(Too Expensive!)”的问题：支持剑、镐、头盔、靴子、护腿、弓、鞘翅，精确计算二叉树合成顺序，自动排除冲突附魔并输出每步经验消耗。">
+  <meta property="og:url" content="https://basetools.pages.dev/tools/anvil-calc/">
+  <meta property="og:locale" content="zh_CN">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Minecraft 铁砧最优附魔顺序计算器 — 彻底告别“过于昂贵”惩罚 | BaseTools">
+  <meta name="twitter:description" content="专门解决我的世界(Minecraft)满级神装在铁砧合成时提示“过于昂贵(Too Expensive!)”的问题：支持剑、镐、头盔、靴子、护腿、弓、鞘翅，精确计算二叉树合成顺序，自动排除冲突附魔并输出每步经验消耗。">
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <link rel="stylesheet" href="../../assets/main.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "MC 铁砧最优附魔合成顺序计算器", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web Browser", "url": "https://basetools.pages.dev/tools/anvil-calc/", "description": "专门解决我的世界(Minecraft)满级神装在铁砧合成时提示“过于昂贵(Too Expensive!)”的问题：支持剑、镐、头盔、靴子、护腿、弓、鞘翅，精确计算二叉树合成顺序，自动排除冲突附魔并输出每步经验消耗。", "inLanguage": "zh-CN", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "为什么靴子(Boots)最容易触发“过于昂贵”？", "acceptedAnswer": {"@type": "Answer", "text": "因为靴子可以同时打保护 IV、摔落缓冲 IV、深海探索者 III、灵魂疾行 III、荆棘 III、耐久 III、经验修补共 7 条附魔，其中灵魂疾行与荆棘的倍率高达 4，一旦按顺序一本本拍在靴子上，第 6 本就会直接突破 40 级上限。"}}, {"@type": "Question", "name": "左槽和右槽放反会影响经验消耗吗？", "acceptedAnswer": {"@type": "Answer", "text": "会！本计算器每一步都明确标出了“左槽（目标物品）”和“右槽（牺牲书）”，铁砧消耗的是右槽物品的附魔价值加双方累积惩罚，请严格按步骤左右放置。"}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "BaseTools", "item": "https://basetools.pages.dev/"}, {"@type": "ListItem", "position": 2, "name": "MC 铁砧最优附魔合成顺序计算器", "item": "https://basetools.pages.dev/tools/anvil-calc/"}]}</script>
+</head>
+<body id="top">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../../">
+        <span class="brand-mark" aria-hidden="true">BT</span>
+        <span>BaseTools</span>
+        <span class="brand-sub">基地工具</span>
+      </a>
+      <nav class="main-nav" aria-label="主导航">
+        <a class="nav-link" href="../../">3D 工坊</a>
+<a class="nav-link" href="../../tools/pixel-art/">图片转方块</a>
+<a class="nav-link" href="../../tools/raft-planner/">Raft 造船</a>
+<a class="nav-link active" href="../../tools/anvil-calc/">铁砧附魔</a>
+<a class="nav-link" href="../../tools/server-calc/">开服/报错</a>
+      </nav>
+      <div class="header-actions">
+        <a class="icon-btn" href="../../en/tools/anvil-calc/" hreflang="en">EN</a>
+        <button type="button" class="icon-btn" id="theme-toggle">浅色</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      
+<nav class="breadcrumb" aria-label="Breadcrumb">
+  <a href="../../">3D 建筑工坊</a>
+  <span>/</span>
+  <span>MC 铁砧最优附魔合成顺序计算器</span>
+</nav>
+
+<h1 style="margin:0 0 12px;font-size:clamp(1.5rem,3vw,2.05rem)">MC 铁砧最优附魔合成顺序计算器</h1>
+
+<div class="aeo-box">
+  <div class="aeo-label">一句话核心规律（AEO 速查）</div>
+  <p>Minecraft 生存模式中铁砧单次操作上限为 39 级，超过 40 级就会提示“过于昂贵(Too Expensive!)”。因为每次操作都会按 2^n - 1 指数叠加累积惩罚，所以绝对不要把 6~7 本附魔书一本接一本往靴子/剑上拍，而应采用“二叉树两两先合书，再合到装备”的顺序，能把单步最高经验压到 30 级以内。</p>
+</div>
+
+
+<section id="anvil-app" class="tool-shell">
+  <div class="panel">
+    <h2>选择装备与想要的满级附魔</h2>
+
+    <div class="control-group">
+      <label for="anv-gear">要打造的装备</label>
+      <select id="anv-gear">
+        <option value="boots">靴子 Boots（7条附魔，最容易触发过于昂贵！）</option>
+        <option value="sword">下界合金剑 / 钻石剑 Sword</option>
+        <option value="helmet">头盔 Helmet</option>
+        <option value="pickaxe">镐 Pickaxe</option>
+        <option value="leggings">护腿 Leggings</option>
+        <option value="bow">弓 Bow</option>
+        <option value="elytra">鞘翅 Elytra</option>
+      </select>
+    </div>
+
+    <div class="control-group">
+      <label>勾选附魔书（自动互斥防冲突）</label>
+      <div id="anv-enchants" style="display:grid;gap:7px"></div>
+    </div>
+  </div>
+
+  <div>
+    <div class="stat-grid">
+      <div class="stat-card">
+        <div class="stat-label">总计经验消耗</div>
+        <div class="stat-value" id="anv-stat-total">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">单步最高消耗 (上限39)</div>
+        <div class="stat-value" id="anv-stat-max">0 / 39</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">铁砧合成总步数</div>
+        <div class="stat-value" id="anv-stat-steps">0</div>
+      </div>
+    </div>
+
+    <div id="anv-banner" class="notice"></div>
+    <div id="anv-steps" style="display:grid;gap:10px"></div>
+  </div>
+</section>
+
+
+<section aria-label="常见问题解答 (FAQ)"><div class="section-head"><h2>常见问题解答 (FAQ)</h2></div><div class="faq-list"><details class="faq-item"><summary>为什么靴子(Boots)最容易触发“过于昂贵”？</summary><p>因为靴子可以同时打保护 IV、摔落缓冲 IV、深海探索者 III、灵魂疾行 III、荆棘 III、耐久 III、经验修补共 7 条附魔，其中灵魂疾行与荆棘的倍率高达 4，一旦按顺序一本本拍在靴子上，第 6 本就会直接突破 40 级上限。</p></details>
+<details class="faq-item"><summary>左槽和右槽放反会影响经验消耗吗？</summary><p>会！本计算器每一步都明确标出了“左槽（目标物品）”和“右槽（牺牲书）”，铁砧消耗的是右槽物品的附魔价值加双方累积惩罚，请严格按步骤左右放置。</p></details></div></section>
+
+<aside class="support-strip" aria-label="支持说明">
+  <div>
+    <strong>零弹窗 · 永久免费 · 纯浏览器本地运行</strong>
+    <p>BaseTools 所有 3D 渲染、图片转方块和合成算法都在你电脑/手机本地秒算，无需登录。觉得顺手按 Ctrl+D 收藏分享给联机队友！</p>
+  </div>
+  <a class="btn btn-sm" href="#top">回到顶部</a>
+</aside>
+
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong>BaseTools · 基地工具</strong> — 说句话生成任意 3D 实体方块建筑、游戏贴图图纸与 3×3 合成配方
+        <div style="margin-top:6px">© 2026 BaseTools · 说句话生成 3D 实体方块建筑 · 零登录纯静态</div>
+        <div style="margin-top:4px;font-size:0.78rem;opacity:0.78">声明：本站为玩家自制工具与原创代码像素图示，非 Mojang / Microsoft / Redbeet Interactive 等官方产品，与各游戏厂商无隶属关系。</div>
+      </div>
+      <div class="footer-links">
+        <a href="../../games/minecraft/">我的世界 (Minecraft)</a>
+<a href="../../games/raft/">木筏求生 (Raft)</a>
+<a href="../../games/valheim/">英灵神殿 (Valheim)</a>
+<a href="../../games/enshrouded/">雾锁王国 (Enshrouded)</a>
+<a href="../../games/palworld/">幻兽帕鲁 (Palworld)</a>
+<a href="../../games/terraria/">泰拉瑞亚 (Terraria)</a>
+        <a href="../../llms.txt">llms.txt</a>
+        <a href="../../sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../../assets/core.js" defer></script>
+  <script src="../../assets/anvil-calc.js" defer></script>
+
+</body>
+</html>

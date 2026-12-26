@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>生存建造游戏联机服务器内存配置计算器 &amp; MC 退出代码 1/-1 秒查 | BaseTools</title>
+  <meta name="description" content="联机玩 Minecraft、幻兽帕鲁、英灵神殿、雾锁王国、Raft 需要多大内存服务器？一键估算 RAM 与 CPU、复制 MC Aikar 优化参数，内置 MC 退出代码 1 / -1 / Java 版本不对 / 缺前置 Mod 本地诊断。">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <link rel="canonical" href="https://basetools.pages.dev/tools/server-calc/">
+  <link rel="alternate" hreflang="zh-CN" href="https://basetools.pages.dev/tools/server-calc/">
+  <link rel="alternate" hreflang="en" href="https://basetools.pages.dev/en/tools/server-calc/">
+  <link rel="alternate" hreflang="x-default" href="https://basetools.pages.dev/en/tools/server-calc/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="BaseTools">
+  <meta property="og:title" content="生存建造游戏联机服务器内存配置计算器 &amp; MC 退出代码 1/-1 秒查 | BaseTools">
+  <meta property="og:description" content="联机玩 Minecraft、幻兽帕鲁、英灵神殿、雾锁王国、Raft 需要多大内存服务器？一键估算 RAM 与 CPU、复制 MC Aikar 优化参数，内置 MC 退出代码 1 / -1 / Java 版本不对 / 缺前置 Mod 本地诊断。">
+  <meta property="og:url" content="https://basetools.pages.dev/tools/server-calc/">
+  <meta property="og:locale" content="zh_CN">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="生存建造游戏联机服务器内存配置计算器 &amp; MC 退出代码 1/-1 秒查 | BaseTools">
+  <meta name="twitter:description" content="联机玩 Minecraft、幻兽帕鲁、英灵神殿、雾锁王国、Raft 需要多大内存服务器？一键估算 RAM 与 CPU、复制 MC Aikar 优化参数，内置 MC 退出代码 1 / -1 / Java 版本不对 / 缺前置 Mod 本地诊断。">
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <link rel="stylesheet" href="../../assets/main.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "联机服务器配置 & MC 报错离线秒查", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web Browser", "url": "https://basetools.pages.dev/tools/server-calc/", "description": "联机玩 Minecraft、幻兽帕鲁、英灵神殿、雾锁王国、Raft 需要多大内存服务器？一键估算 RAM 与 CPU、复制 MC Aikar 优化参数，内置 MC 退出代码 1 / -1 / Java 版本不对 / 缺前置 Mod 本地诊断。", "inLanguage": "zh-CN", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "玩 Raft（木筏求生）需要花钱租服务器吗？", "acceptedAnswer": {"@type": "Answer", "text": "完全不需要！Raft 官方自带 Steam 好友直连房主联机模式，不要花冤枉钱租云主机。"}}, {"@type": "Question", "name": "MC 启动报错退出代码 1 怎么最快排查？", "acceptedAnswer": {"@type": "Answer", "text": "把报错日志里的 Caused by 或退出代码粘贴到本页下方诊断框，优先核对 Java 版本（1.20.5+ 必须 Java 21，1.18~1.20.4 用 Java 17）和是否漏装前置模组。"}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "BaseTools", "item": "https://basetools.pages.dev/"}, {"@type": "ListItem", "position": 2, "name": "联机服务器配置 & MC 报错离线秒查", "item": "https://basetools.pages.dev/tools/server-calc/"}]}</script>
+</head>
+<body id="top">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../../">
+        <span class="brand-mark" aria-hidden="true">BT</span>
+        <span>BaseTools</span>
+        <span class="brand-sub">基地工具</span>
+      </a>
+      <nav class="main-nav" aria-label="主导航">
+        <a class="nav-link" href="../../">3D 工坊</a>
+<a class="nav-link" href="../../tools/pixel-art/">图片转方块</a>
+<a class="nav-link" href="../../tools/raft-planner/">Raft 造船</a>
+<a class="nav-link" href="../../tools/anvil-calc/">铁砧附魔</a>
+<a class="nav-link active" href="../../tools/server-calc/">开服/报错</a>
+      </nav>
+      <div class="header-actions">
+        <a class="icon-btn" href="../../en/tools/server-calc/" hreflang="en">EN</a>
+        <button type="button" class="icon-btn" id="theme-toggle">浅色</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      
+<nav class="breadcrumb" aria-label="Breadcrumb">
+  <a href="../../">3D 建筑工坊</a>
+  <span>/</span>
+  <span>联机服务器配置 &amp; MC 报错离线秒查</span>
+</nav>
+
+<h1 style="margin:0 0 12px;font-size:clamp(1.5rem,3vw,2.05rem)">联机服务器配置 &amp; MC 报错离线秒查</h1>
+
+<div class="aeo-box">
+  <div class="aeo-label">一句话核心规律（AEO 速查）</div>
+  <p>生存建造联机避坑速查：Raft 是 Steam 房主直连根本无需租服务器；Valheim 4~8 人仅需 4~8 GB；雾锁王国满编 16 人约 6~8 GB；幻兽帕鲁极吃内存，4 人以上强烈建议 16 GB 起步并定时重启；MC 原版 4 人 4 GB 够用，150+ 大型模组包需 8~12 GB 与高单核主频 CPU。</p>
+</div>
+
+
+<section id="server-app">
+  <div class="tool-shell">
+    <div class="panel">
+      <h2>联机参数输入</h2>
+      <div class="control-group">
+        <label for="sv-game">选择生存建造游戏</label>
+        <select id="sv-game">
+          <option value="mc_java">我的世界 Java 版 (原版/插件/Mod)</option>
+          <option value="mc_bedrock">我的世界 基岩版 (Bedrock)</option>
+          <option value="raft">木筏求生 (Raft)</option>
+          <option value="palworld">幻兽帕鲁 (Palworld)</option>
+          <option value="enshrouded">雾锁王国 (Enshrouded)</option>
+          <option value="valheim">英灵神殿 (Valheim)</option>
+          <option value="terraria">泰拉瑞亚 (Terraria / tModLoader)</option>
+        </select>
+      </div>
+      <div class="control-group">
+        <label for="sv-players"><span>同时在线人数</span><strong id="sv-players-val">6</strong></label>
+        <input id="sv-players" type="range" min="1" max="32" step="1" value="6">
+      </div>
+      <div class="control-group" id="sv-mods-wrap">
+        <label for="sv-mods"><span>模组 / 插件数量</span><strong id="sv-mods-val">40</strong></label>
+        <input id="sv-mods" type="range" min="0" max="300" step="5" value="40">
+      </div>
+      <div class="control-group">
+        <label for="sv-age">世界探索规模</label>
+        <select id="sv-age">
+          <option value="fresh">新开荒档（1~2周）</option>
+          <option value="mid" selected>中后期多基地（1~2个月）</option>
+          <option value="mega">长期养老巨型工程档</option>
+        </select>
+      </div>
+    </div>
+
+    <div>
+      <div id="sv-verdict" class="notice"></div>
+      <div class="stat-grid">
+        <div class="stat-card">
+          <div class="stat-label">推荐内存 RAM</div>
+          <div class="stat-value" id="sv-ram">6 GB RAM</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">推荐 CPU</div>
+          <div class="stat-value" style="font-size:0.98rem" id="sv-cpu">2–4 vCPU</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">推荐硬盘</div>
+          <div class="stat-value" style="font-size:0.98rem" id="sv-disk">20 GB SSD</div>
+        </div>
+      </div>
+
+      <div class="panel" style="margin-bottom:16px">
+        <h3>该游戏开服真实避坑建议</h3>
+        <ul id="sv-tips" style="margin:0;padding-left:20px;color:var(--text-muted);display:grid;gap:8px;font-size:0.92rem"></ul>
+      </div>
+
+      <div class="panel" id="sv-jvm-wrap">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px">
+          <h3 style="margin:0">一键复制 MC 开服防卡 JVM 参数 (Aikar's)</h3>
+          <button type="button" class="btn btn-sm btn-primary" id="sv-jvm-copy">复制命令</button>
+        </div>
+        <textarea id="sv-jvm-code" rows="3" readonly class="mono" style="font-size:0.82rem"></textarea>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel" style="margin-top:24px">
+    <h2>Minecraft 报错代码 & 崩溃日志本地秒查</h2>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px">
+      <button type="button" class="btn btn-sm" data-crash-sample="Process crashed with exit code 1">退出代码 1</button>
+      <button type="button" class="btn btn-sm" data-crash-sample="Exit Code: -1">退出代码 -1</button>
+      <button type="button" class="btn btn-sm" data-crash-sample="java.lang.UnsupportedClassVersionError: class file version 65">Java 版本不对</button>
+      <button type="button" class="btn btn-sm" data-crash-sample="java.lang.OutOfMemoryError: Java heap space">内存溢出 OOM</button>
+      <button type="button" class="btn btn-sm" data-crash-sample="Missing or unsupported mandatory dependencies: fabric-api">缺少前置 Mod</button>
+      <button type="button" class="btn btn-sm" data-crash-sample="GLFW error 65542: WGL: The driver does not appear to support OpenGL">显卡 OpenGL 65542</button>
+      <button type="button" class="btn btn-sm" data-crash-sample="MixinApplyError: spongepowered.asm.mixin">Mixin 模组冲突</button>
+    </div>
+    <textarea id="mc-crash-input" rows="4" class="mono" placeholder="把 crash-reports 里的报错关键行粘贴到这里..."></textarea>
+    <div id="mc-crash-result" style="margin-top:12px"></div>
+  </div>
+</section>
+
+
+<section aria-label="常见问题解答 (FAQ)"><div class="section-head"><h2>常见问题解答 (FAQ)</h2></div><div class="faq-list"><details class="faq-item"><summary>玩 Raft（木筏求生）需要花钱租服务器吗？</summary><p>完全不需要！Raft 官方自带 Steam 好友直连房主联机模式，不要花冤枉钱租云主机。</p></details>
+<details class="faq-item"><summary>MC 启动报错退出代码 1 怎么最快排查？</summary><p>把报错日志里的 Caused by 或退出代码粘贴到本页下方诊断框，优先核对 Java 版本（1.20.5+ 必须 Java 21，1.18~1.20.4 用 Java 17）和是否漏装前置模组。</p></details></div></section>
+
+<aside class="support-strip" aria-label="支持说明">
+  <div>
+    <strong>零弹窗 · 永久免费 · 纯浏览器本地运行</strong>
+    <p>BaseTools 所有 3D 渲染、图片转方块和合成算法都在你电脑/手机本地秒算，无需登录。觉得顺手按 Ctrl+D 收藏分享给联机队友！</p>
+  </div>
+  <a class="btn btn-sm" href="#top">回到顶部</a>
+</aside>
+
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong>BaseTools · 基地工具</strong> — 说句话生成任意 3D 实体方块建筑、游戏贴图图纸与 3×3 合成配方
+        <div style="margin-top:6px">© 2026 BaseTools · 说句话生成 3D 实体方块建筑 · 零登录纯静态</div>
+        <div style="margin-top:4px;font-size:0.78rem;opacity:0.78">声明：本站为玩家自制工具与原创代码像素图示，非 Mojang / Microsoft / Redbeet Interactive 等官方产品，与各游戏厂商无隶属关系。</div>
+      </div>
+      <div class="footer-links">
+        <a href="../../games/minecraft/">我的世界 (Minecraft)</a>
+<a href="../../games/raft/">木筏求生 (Raft)</a>
+<a href="../../games/valheim/">英灵神殿 (Valheim)</a>
+<a href="../../games/enshrouded/">雾锁王国 (Enshrouded)</a>
+<a href="../../games/palworld/">幻兽帕鲁 (Palworld)</a>
+<a href="../../games/terraria/">泰拉瑞亚 (Terraria)</a>
+        <a href="../../llms.txt">llms.txt</a>
+        <a href="../../sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../../assets/core.js" defer></script>
+  <script src="../../assets/server-calc.js" defer></script>
+
+</body>
+</html>

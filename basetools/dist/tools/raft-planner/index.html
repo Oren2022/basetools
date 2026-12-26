@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Raft 木筏求生像素画板、外圈防鲨加固、生物燃料与 8 剧情岛蓝图清单 | BaseTools</title>
+  <meta name="description" content="可视化规划 Raft 木筏求生船体：真实木板/铁皮/收集网/引擎贴图，支持左右镜像对称画船、撤销、一键自动加固外圈防鲨地基、实时 6 引擎公式与生物燃料耗油计算，附 8 大剧情岛全蓝图进度清单。">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <link rel="canonical" href="https://basetools.pages.dev/tools/raft-planner/">
+  <link rel="alternate" hreflang="zh-CN" href="https://basetools.pages.dev/tools/raft-planner/">
+  <link rel="alternate" hreflang="en" href="https://basetools.pages.dev/en/tools/raft-planner/">
+  <link rel="alternate" hreflang="x-default" href="https://basetools.pages.dev/en/tools/raft-planner/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="BaseTools">
+  <meta property="og:title" content="Raft 木筏求生像素画板、外圈防鲨加固、生物燃料与 8 剧情岛蓝图清单 | BaseTools">
+  <meta property="og:description" content="可视化规划 Raft 木筏求生船体：真实木板/铁皮/收集网/引擎贴图，支持左右镜像对称画船、撤销、一键自动加固外圈防鲨地基、实时 6 引擎公式与生物燃料耗油计算，附 8 大剧情岛全蓝图进度清单。">
+  <meta property="og:url" content="https://basetools.pages.dev/tools/raft-planner/">
+  <meta property="og:locale" content="zh_CN">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Raft 木筏求生像素画板、外圈防鲨加固、生物燃料与 8 剧情岛蓝图清单 | BaseTools">
+  <meta name="twitter:description" content="可视化规划 Raft 木筏求生船体：真实木板/铁皮/收集网/引擎贴图，支持左右镜像对称画船、撤销、一键自动加固外圈防鲨地基、实时 6 引擎公式与生物燃料耗油计算，附 8 大剧情岛全蓝图进度清单。">
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <link rel="stylesheet" href="../../assets/main.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Raft 像素造船厂与防鲨/生物燃料规划", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web Browser", "url": "https://basetools.pages.dev/tools/raft-planner/", "description": "可视化规划 Raft 木筏求生船体：真实木板/铁皮/收集网/引擎贴图，支持左右镜像对称画船、撤销、一键自动加固外圈防鲨地基、实时 6 引擎公式与生物燃料耗油计算，附 8 大剧情岛全蓝图进度清单。", "inLanguage": "zh-CN", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "收集网会占引擎的 100 块地基额度吗？", "acceptedAnswer": {"@type": "Answer", "text": "不会。只有底层接触水面的地基计入引擎负载，收集网、二楼甲板与家具均不增加引擎负担。"}}, {"@type": "Question", "name": "生物燃料接油箱管道和直接手塞有什么区别？", "acceptedAnswer": {"@type": "Answer", "text": "实测经油箱和管道供油时，每罐生物燃料可供单台引擎连续运行 12 分钟（每小时 5 罐）；手动直接往引擎里塞则仅烧 10 分钟（每小时 6 罐），接管道更省蜂巢。"}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "BaseTools", "item": "https://basetools.pages.dev/"}, {"@type": "ListItem", "position": 2, "name": "Raft 像素造船厂与防鲨/生物燃料规划", "item": "https://basetools.pages.dev/tools/raft-planner/"}]}</script>
+</head>
+<body id="top">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../../">
+        <span class="brand-mark" aria-hidden="true">BT</span>
+        <span>BaseTools</span>
+        <span class="brand-sub">基地工具</span>
+      </a>
+      <nav class="main-nav" aria-label="主导航">
+        <a class="nav-link" href="../../">3D 工坊</a>
+<a class="nav-link" href="../../tools/pixel-art/">图片转方块</a>
+<a class="nav-link active" href="../../tools/raft-planner/">Raft 造船</a>
+<a class="nav-link" href="../../tools/anvil-calc/">铁砧附魔</a>
+<a class="nav-link" href="../../tools/server-calc/">开服/报错</a>
+      </nav>
+      <div class="header-actions">
+        <a class="icon-btn" href="../../en/tools/raft-planner/" hreflang="en">EN</a>
+        <button type="button" class="icon-btn" id="theme-toggle">浅色</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      
+<nav class="breadcrumb" aria-label="Breadcrumb">
+  <a href="../../">3D 建筑工坊</a>
+  <span>/</span>
+  <span>Raft 像素造船厂与防鲨/生物燃料规划</span>
+</nav>
+
+<h1 style="margin:0 0 12px;font-size:clamp(1.5rem,3vw,2.05rem)">Raft 像素造船厂与防鲨/生物燃料规划</h1>
+
+<div class="aeo-box">
+  <div class="aeo-label">一句话核心规律（AEO 速查）</div>
+  <p>在《Raft（木筏求生）》中，1 台引擎推动 100 块底层地基（收集网不占额度），6 台引擎达上限可推无限面积；每罐生物燃料手塞燃烧 10 分钟，接油箱管道燃烧 12 分钟（1 台引擎 1 小时耗 5 罐）。防鲨鱼只需用 1 金属锭 + 2 钉子加固最外圈暴露在海水的地基即可保护全船。</p>
+</div>
+
+
+<section id="raft-app" class="tool-shell">
+  <div class="panel">
+    <h2>造船画笔与智能省料</h2>
+
+    <div class="control-group">
+      <label>左键拖动绘制（右键擦除）</label>
+      <div class="seg-group">
+        <button type="button" class="seg-btn active" data-brush="1">木板地基</button>
+        <button type="button" class="seg-btn" data-brush="2">防鲨加固</button>
+        <button type="button" class="seg-btn" data-brush="3">收集网</button>
+        <button type="button" class="seg-btn" data-brush="4">引擎</button>
+        <button type="button" class="seg-btn" data-brush="5">固定锚</button>
+        <button type="button" class="seg-btn" data-brush="0">橡皮擦</button>
+      </div>
+    </div>
+
+    <div class="row-2" style="margin-bottom:12px">
+      <button type="button" class="seg-btn active" id="raft-mirror-toggle">左右镜像对称：开</button>
+      <button type="button" class="btn btn-sm" id="raft-undo">↶ 撤销一步</button>
+    </div>
+
+    <div class="control-group">
+      <label>一键外圈防鲨（只加固临海那圈省铁锭）</label>
+      <div style="display:grid;gap:8px">
+        <button type="button" class="btn btn-success" id="raft-auto-armor">一键自动加固外圈防鲨地基</button>
+        <button type="button" class="btn" id="raft-strip-inner">外圈加固 + 撤除内圈浪费铁锭</button>
+      </div>
+    </div>
+
+    <div class="control-group">
+      <label>直接套用成熟船型模板</label>
+      <div style="display:grid;gap:7px">
+        <button type="button" class="btn btn-sm" data-preset="starter">前期开荒型（1引擎 + 11格收集网）</button>
+        <button type="button" class="btn btn-sm" data-preset="mid">中期双引擎巡洋船（~150地基）</button>
+        <button type="button" class="btn btn-sm" data-preset="mega">后期 6 引擎巨舰框架（27格满宽网）</button>
+      </div>
+    </div>
+
+    <div class="row-2" style="margin-top:12px">
+      <button type="button" class="btn btn-primary" id="raft-export">保存设计图 PNG</button>
+      <button type="button" class="btn btn-danger" id="raft-clear">清空画板</button>
+    </div>
+  </div>
+
+  <div>
+    <div class="stat-grid">
+      <div class="stat-card">
+        <div class="stat-label">计入引擎地基</div>
+        <div class="stat-value" id="rf-foundations">0</div>
+        <div class="stat-sub">收集网不计入</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">引擎 (已有/所需)</div>
+        <div class="stat-value" id="rf-engines">0 / 0</div>
+        <div class="stat-sub">100格/台 · 6台上限</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">物品收集网</div>
+        <div class="stat-value" id="rf-nets">0</div>
+        <div class="stat-sub">26~28格宽全拦截</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">外圈金属加固</div>
+        <div class="stat-value" id="rf-armored">0</div>
+        <div class="stat-sub">1金属锭 + 2钉子</div>
+      </div>
+    </div>
+
+    <div id="rf-engine-banner" class="notice"></div>
+    <div id="rf-shark-banner" class="notice"></div>
+    <div id="rf-biofuel-out" class="notice"></div>
+
+    <div class="canvas-stage" style="margin-bottom:18px">
+      <div class="canvas-wrap">
+        <canvas id="raft-canvas" class="grid-canvas" aria-label="真实像素贴图 Raft 造船画板"></canvas>
+      </div>
+    </div>
+
+    <div class="row-2">
+      <div class="panel">
+        <h3>造船总材料表（带游戏图标）</h3>
+        <div style="overflow-x:auto">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>材料</th>
+                <th>总数</th>
+                <th>组数</th>
+              </tr>
+            </thead>
+            <tbody id="rf-materials-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>Raft 8 大剧情岛推进与蓝图解锁打卡</h3>
+        <div id="rf-story-list" style="display:grid;gap:7px;max-height:360px;overflow-y:auto"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section aria-label="常见问题解答 (FAQ)"><div class="section-head"><h2>常见问题解答 (FAQ)</h2></div><div class="faq-list"><details class="faq-item"><summary>收集网会占引擎的 100 块地基额度吗？</summary><p>不会。只有底层接触水面的地基计入引擎负载，收集网、二楼甲板与家具均不增加引擎负担。</p></details>
+<details class="faq-item"><summary>生物燃料接油箱管道和直接手塞有什么区别？</summary><p>实测经油箱和管道供油时，每罐生物燃料可供单台引擎连续运行 12 分钟（每小时 5 罐）；手动直接往引擎里塞则仅烧 10 分钟（每小时 6 罐），接管道更省蜂巢。</p></details></div></section>
+
+<aside class="support-strip" aria-label="支持说明">
+  <div>
+    <strong>零弹窗 · 永久免费 · 纯浏览器本地运行</strong>
+    <p>BaseTools 所有 3D 渲染、图片转方块和合成算法都在你电脑/手机本地秒算，无需登录。觉得顺手按 Ctrl+D 收藏分享给联机队友！</p>
+  </div>
+  <a class="btn btn-sm" href="#top">回到顶部</a>
+</aside>
+
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong>BaseTools · 基地工具</strong> — 说句话生成任意 3D 实体方块建筑、游戏贴图图纸与 3×3 合成配方
+        <div style="margin-top:6px">© 2026 BaseTools · 说句话生成 3D 实体方块建筑 · 零登录纯静态</div>
+        <div style="margin-top:4px;font-size:0.78rem;opacity:0.78">声明：本站为玩家自制工具与原创代码像素图示，非 Mojang / Microsoft / Redbeet Interactive 等官方产品，与各游戏厂商无隶属关系。</div>
+      </div>
+      <div class="footer-links">
+        <a href="../../games/minecraft/">我的世界 (Minecraft)</a>
+<a href="../../games/raft/">木筏求生 (Raft)</a>
+<a href="../../games/valheim/">英灵神殿 (Valheim)</a>
+<a href="../../games/enshrouded/">雾锁王国 (Enshrouded)</a>
+<a href="../../games/palworld/">幻兽帕鲁 (Palworld)</a>
+<a href="../../games/terraria/">泰拉瑞亚 (Terraria)</a>
+        <a href="../../llms.txt">llms.txt</a>
+        <a href="../../sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../../assets/core.js" defer></script>
+  <script src="../../assets/textures.js" defer></script>
+  <script src="../../assets/raft-planner.js" defer></script>
+
+</body>
+</html>

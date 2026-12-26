@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Enshrouded 3D Voxel Blueprints, Recipes &amp; Practical Tools | BaseTools</title>
+  <meta name="description" content="Enshrouded&#x27;s fine voxel engine shines with dark castles and towers inside Flame Altar zones (up to 160³ voxels), while dedicated servers stay around 6–8 GB RAM.">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <link rel="canonical" href="https://basetools.pages.dev/en/games/enshrouded/">
+  <link rel="alternate" hreflang="zh-CN" href="https://basetools.pages.dev/games/enshrouded/">
+  <link rel="alternate" hreflang="en" href="https://basetools.pages.dev/en/games/enshrouded/">
+  <link rel="alternate" hreflang="x-default" href="https://basetools.pages.dev/en/games/enshrouded/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="BaseTools">
+  <meta property="og:title" content="Enshrouded 3D Voxel Blueprints, Recipes &amp; Practical Tools | BaseTools">
+  <meta property="og:description" content="Enshrouded&#x27;s fine voxel engine shines with dark castles and towers inside Flame Altar zones (up to 160³ voxels), while dedicated servers stay around 6–8 GB RAM.">
+  <meta property="og:url" content="https://basetools.pages.dev/en/games/enshrouded/">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Enshrouded 3D Voxel Blueprints, Recipes &amp; Practical Tools | BaseTools">
+  <meta name="twitter:description" content="Enshrouded&#x27;s fine voxel engine shines with dark castles and towers inside Flame Altar zones (up to 160³ voxels), while dedicated servers stay around 6–8 GB RAM.">
+  <link rel="icon" type="image/svg+xml" href="../../../assets/favicon.svg">
+  <link rel="stylesheet" href="../../../assets/main.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Enshrouded 3D Voxel Blueprints, Recipes & Practical Tools | BaseTools", "url": "https://basetools.pages.dev/en/games/enshrouded/", "description": "Enshrouded's fine voxel engine shines with dark castles and towers inside Flame Altar zones (up to 160³ voxels), while dedicated servers stay around 6–8 GB RAM.", "inLanguage": "en"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "BaseTools", "item": "https://basetools.pages.dev/en/"}, {"@type": "ListItem", "position": 2, "name": "Enshrouded", "item": "https://basetools.pages.dev/en/games/enshrouded/"}]}</script>
+</head>
+<body id="top">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../../../en/">
+        <span class="brand-mark" aria-hidden="true">BT</span>
+        <span>BaseTools</span>
+        <span class="brand-sub">3D Builder</span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-link active" href="../../../en/">3D Studio</a>
+<a class="nav-link" href="../../../en/tools/pixel-art/">Pixel Art</a>
+<a class="nav-link" href="../../../en/tools/raft-planner/">Raft Ship</a>
+<a class="nav-link" href="../../../en/tools/anvil-calc/">Anvil Opt</a>
+<a class="nav-link" href="../../../en/tools/server-calc/">Server/Fix</a>
+      </nav>
+      <div class="header-actions">
+        <a class="icon-btn" href="../../../games/enshrouded/" hreflang="zh-CN">中文</a>
+        <button type="button" class="icon-btn" id="theme-toggle">Light</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      
+<nav class="breadcrumb" aria-label="Breadcrumb">
+  <a href="../../../en/">3D Studio</a>
+  <span>/</span>
+  <span>Enshrouded</span>
+</nav>
+
+<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px">
+  <h1 style="margin:0;font-size:clamp(1.5rem,3vw,2.05rem)">Enshrouded 3D Builder Hub</h1>
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <span class="pill pill-accent">Stack: 100</span>
+    <span class="pill pill-green">Dedicated Server (6–8 GB RAM)</span>
+  </div>
+</div>
+
+<div class="aeo-box">
+  <div class="aeo-label">Enshrouded Quick Reference</div>
+  <p>Enshrouded&#x27;s fine voxel engine shines with dark castles and towers inside Flame Altar zones (up to 160³ voxels), while dedicated servers stay around 6–8 GB RAM.</p>
+</div>
+
+
+<section id="architect-app" data-default-template="castle" data-default-style="dark">
+  <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px">
+    <span id="arch-engine-badge" class="pill pill-accent">🔵 10-Build Engine (Auto Live AI on Cloudflare)</span>
+    <button type="button" class="btn btn-sm" id="arch-ai-settings-btn">⚙ AI Engine / VIP Pass</button>
+  </div>
+
+  <div id="arch-ai-settings" class="panel" style="display:none;margin-bottom:14px">
+    <h3 style="margin:0 0 8px">Live AI Architect & VIP Pass Settings</h3>
+    <p style="margin:0 0 12px;font-size:0.84rem;color:var(--text-muted)">
+      Deployed Cloudflare Pages includes 5 free AI builds/day automatically. Enter a VIP Pass code or your own OpenAI-compatible API key below (stored locally in your browser only):
+    </p>
+    <div class="row-2">
+      <div class="control-group">
+        <label for="ai-vip-code">VIP Unlimited Pass Code</label>
+        <input id="ai-vip-code" type="text" placeholder="e.g. BT-PRO-001">
+      </div>
+      <div class="control-group">
+        <label for="ai-api-key">Optional: Bring Your Own API Key</label>
+        <input id="ai-api-key" type="password" placeholder="sk-...">
+      </div>
+    </div>
+    <div class="row-2">
+      <div class="control-group" style="margin-bottom:10px">
+        <label for="ai-base-url">API Base URL (OpenAI-compatible)</label>
+        <input id="ai-base-url" type="text" value="https://api.deepseek.com/v1">
+      </div>
+      <div class="control-group" style="margin-bottom:10px">
+        <label for="ai-model">Model Name</label>
+        <input id="ai-model" type="text" value="deepseek-chat">
+      </div>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+      <button type="button" class="btn btn-sm btn-primary" id="ai-save-cfg">Save Settings</button>
+      <span style="font-size:0.8rem;color:var(--text-soft)">(Owner tip: set vip_buy_url in site_data.json to show a checkout button here)</span>
+    </div>
+  </div>
+
+  <div class="prompt-bar">
+    <input id="arch-prompt" type="text" value="Build a medieval Minecraft stone brick castle with 4 towers and a moat" placeholder="Describe anything: 'modern pool villa', 'cherry shrine', 'pirate ship', 'MC castle'..." aria-label="Describe the building you want">
+    <button type="button" class="btn btn-primary" id="arch-generate" style="flex-shrink:0">Generate 3D Building</button>
+  </div>
+
+  <div class="chip-row" aria-label="Quick build prompts">
+    <button type="button" class="prompt-chip" data-prompt-chip="Medieval MC stone brick castle">Medieval MC stone brick castle</button>
+<button type="button" class="prompt-chip" data-prompt-chip="Modern glass villa with swimming pool">Modern glass villa with swimming pool</button>
+<button type="button" class="prompt-chip" data-prompt-chip="Pink cherry blossom Torii shrine">Pink cherry blossom Torii shrine</button>
+<button type="button" class="prompt-chip" data-prompt-chip="Wooden Caribbean pirate ship">Wooden Caribbean pirate ship</button>
+<button type="button" class="prompt-chip" data-prompt-chip="Obsidian Nether lava fortress">Obsidian Nether lava fortress</button>
+<button type="button" class="prompt-chip" data-prompt-chip="Chinese red &amp; gold pagoda">Chinese red &amp; gold pagoda</button>
+<button type="button" class="prompt-chip" data-prompt-chip="Raft armored double-deck yacht">Raft armored double-deck yacht</button>
+  </div>
+
+  <div id="arch-gallery" class="gallery-strip" aria-label="3D Building Gallery"></div>
+
+  <div id="arch-ai-banner" class="notice notice-ok"></div>
+
+  <div class="architect-grid">
+    <div>
+      <div class="canvas-stage">
+        <div class="canvas-toolbar">
+          <div class="seg-group" style="max-width:340px">
+            <button type="button" class="seg-btn active" data-arch-view="3d">3D Entity View</button>
+            <button type="button" class="seg-btn" data-arch-view="2d">2D Textured Layer</button>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            <button type="button" class="btn btn-sm" id="arch-rot-left">↺ Rotate L</button>
+            <button type="button" class="btn btn-sm" id="arch-rot-right">↻ Rotate R</button>
+            <button type="button" class="btn btn-sm btn-success" id="arch-play">▶ Animate Build</button>
+          </div>
+        </div>
+
+        <div class="canvas-wrap">
+          <canvas id="arch-canvas" class="grid-canvas" aria-label="3D Voxel Building & Layer Blueprint Canvas"></canvas>
+        </div>
+
+        <div style="width:100%;display:grid;gap:10px">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+            <label for="arch-layer" style="font-size:0.86rem;font-weight:700;color:var(--text-muted)">Layer-by-Layer Slicer：<strong id="arch-layer-val" style="color:var(--accent)"></strong></label>
+            <div style="display:flex;gap:6px">
+              <button type="button" class="btn btn-sm" id="arch-layer-prev">Layer −</button>
+              <button type="button" class="btn btn-sm" id="arch-layer-next">Layer +</button>
+            </div>
+          </div>
+          <input id="arch-layer" type="range" min="1" max="15" step="1" value="15">
+          <div id="arch-hover-tip" style="font-size:0.83rem;color:var(--text-muted);text-align:center"></div>
+        </div>
+
+        <div style="width:100%;display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;padding-top:6px;border-top:1px solid var(--border)">
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <select id="arch-style" aria-label="Material Style" style="width:auto;padding:6px 10px;font-size:0.84rem">
+              <option value="medieval">Style: Medieval Stone</option>
+              <option value="dark">Style: Dark Deepslate</option>
+              <option value="oak">Style: Cozy Oak</option>
+              <option value="oriental">Style: Oriental Red/Gold</option>
+              <option value="desert">Style: Desert Sandstone</option>
+            </select>
+            <select id="arch-size" aria-label="Building Scale" style="width:auto;padding:6px 10px;font-size:0.84rem">
+              <option value="small">Scale: Compact</option>
+              <option value="medium" selected>Scale: Standard</option>
+              <option value="large">Scale: Grand</option>
+            </select>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button type="button" class="btn btn-sm" id="arch-export-png">Save PNG</button>
+            <button type="button" class="btn btn-sm btn-primary" id="arch-export-mc">Export .mcfunction</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="row-3" style="margin-bottom:14px">
+        <div class="stat-card">
+          <div class="stat-label">Size (W×D×H)</div>
+          <div class="stat-value" style="font-size:0.95rem;white-space:nowrap" id="arch-stat-dim">-</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Total Blocks</div>
+          <div class="stat-value" style="font-size:1.05rem" id="arch-stat-total">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Block Types</div>
+          <div class="stat-value" style="font-size:1.05rem" id="arch-stat-types">0</div>
+        </div>
+      </div>
+
+      <h2 style="margin-bottom:6px">Authentic 3×3 Crafting Recipe (Click any block below)</h2>
+      <div id="arch-recipe-viewer"></div>
+
+      <h3 style="margin:14px 0 8px">Block Shopping List (Real Pixel Icons)</h3>
+      <div id="arch-materials" style="max-height:360px;overflow-y:auto;display:grid;gap:3px"></div>
+    </div>
+  </div>
+</section>
+
+
+<div class="row-2" style="margin-top:26px">
+  <div class="panel">
+    <h3>Enshrouded Practical Tips</h3>
+    <ul style="margin:0;padding-left:20px;color:var(--text-muted);display:grid;gap:8px;font-size:0.92rem">
+      <li>Toggle Dark Deepslate or Medieval Stone styles to preview 360° voxel castle exteriors.</li>
+<li>Upgrade your Flame Altar range first so corner towers stay safely inside the zone.</li>
+    </ul>
+  </div>
+  <div class="panel">
+    <h3>Companion Tools</h3>
+    <div style="display:grid;gap:10px">
+      <a class="btn" href="../../../en/">Open 3D Voxel Studio →</a>
+      <a class="btn" href="../../../en/tools/pixel-art/">Image to Real Block Pixel Art →</a>
+      <a class="btn" href="../../../en/tools/anvil-calc/">MC Optimal Anvil Enchant Order →</a>
+      <a class="btn" href="../../../en/tools/server-calc/">Co-op Server RAM & Crash Fixer →</a>
+    </div>
+  </div>
+</div>
+
+
+<aside class="support-strip" aria-label="About BaseTools">
+  <div>
+    <strong>Zero Popups · 100% Free · Instant Client-Side Studio</strong>
+    <p>Every 3D building, crafting recipe, pixel-art mosaic, and anvil solver runs directly in your browser. Press Ctrl+D to bookmark!</p>
+  </div>
+  <a class="btn btn-sm" href="#top">Back to Top</a>
+</aside>
+
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong>BaseTools</strong> — AI Prompt-to-3D Voxel Buildings, Textured Blueprints &amp; 3×3 Crafting Recipes
+        <div style="margin-top:6px">© 2026 BaseTools · Prompt-to-3D Voxel Studio · No Login · Fast Static</div>
+        <div style="margin-top:4px;font-size:0.78rem;opacity:0.78">Disclaimer: Unofficial fan utility with original procedural pixel icons. Not affiliated with or endorsed by Mojang, Microsoft, or Redbeet Interactive.</div>
+      </div>
+      <div class="footer-links">
+        <a href="../../../en/games/minecraft/">Minecraft</a>
+<a href="../../../en/games/raft/">Raft</a>
+<a href="../../../en/games/valheim/">Valheim</a>
+<a href="../../../en/games/enshrouded/">Enshrouded</a>
+<a href="../../../en/games/palworld/">Palworld</a>
+<a href="../../../en/games/terraria/">Terraria</a>
+        <a href="../../../llms.txt">llms.txt</a>
+        <a href="../../../sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../../../assets/core.js" defer></script>
+  <script src="../../../assets/textures.js" defer></script>
+  <script src="../../../assets/architect.js" defer></script>
+
+</body>
+</html>

@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Terraria 3D Voxel Blueprints, Recipes &amp; Practical Tools | BaseTools</title>
+  <meta name="description" content="Terraria excels at 2D pixel art walls and themed Pylon towns. Blocks stack to 9,999, and vanilla co-op servers run effortlessly on 2 GB RAM.">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <link rel="canonical" href="https://basetools.pages.dev/en/games/terraria/">
+  <link rel="alternate" hreflang="zh-CN" href="https://basetools.pages.dev/games/terraria/">
+  <link rel="alternate" hreflang="en" href="https://basetools.pages.dev/en/games/terraria/">
+  <link rel="alternate" hreflang="x-default" href="https://basetools.pages.dev/en/games/terraria/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="BaseTools">
+  <meta property="og:title" content="Terraria 3D Voxel Blueprints, Recipes &amp; Practical Tools | BaseTools">
+  <meta property="og:description" content="Terraria excels at 2D pixel art walls and themed Pylon towns. Blocks stack to 9,999, and vanilla co-op servers run effortlessly on 2 GB RAM.">
+  <meta property="og:url" content="https://basetools.pages.dev/en/games/terraria/">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Terraria 3D Voxel Blueprints, Recipes &amp; Practical Tools | BaseTools">
+  <meta name="twitter:description" content="Terraria excels at 2D pixel art walls and themed Pylon towns. Blocks stack to 9,999, and vanilla co-op servers run effortlessly on 2 GB RAM.">
+  <link rel="icon" type="image/svg+xml" href="../../../assets/favicon.svg">
+  <link rel="stylesheet" href="../../../assets/main.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Terraria 3D Voxel Blueprints, Recipes & Practical Tools | BaseTools", "url": "https://basetools.pages.dev/en/games/terraria/", "description": "Terraria excels at 2D pixel art walls and themed Pylon towns. Blocks stack to 9,999, and vanilla co-op servers run effortlessly on 2 GB RAM.", "inLanguage": "en"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "BaseTools", "item": "https://basetools.pages.dev/en/"}, {"@type": "ListItem", "position": 2, "name": "Terraria", "item": "https://basetools.pages.dev/en/games/terraria/"}]}</script>
+</head>
+<body id="top">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../../../en/">
+        <span class="brand-mark" aria-hidden="true">BT</span>
+        <span>BaseTools</span>
+        <span class="brand-sub">3D Builder</span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-link" href="../../../en/">3D Studio</a>
+<a class="nav-link active" href="../../../en/tools/pixel-art/">Pixel Art</a>
+<a class="nav-link" href="../../../en/tools/raft-planner/">Raft Ship</a>
+<a class="nav-link" href="../../../en/tools/anvil-calc/">Anvil Opt</a>
+<a class="nav-link" href="../../../en/tools/server-calc/">Server/Fix</a>
+      </nav>
+      <div class="header-actions">
+        <a class="icon-btn" href="../../../games/terraria/" hreflang="zh-CN">中文</a>
+        <button type="button" class="icon-btn" id="theme-toggle">Light</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      
+<nav class="breadcrumb" aria-label="Breadcrumb">
+  <a href="../../../en/">3D Studio</a>
+  <span>/</span>
+  <span>Terraria</span>
+</nav>
+
+<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px">
+  <h1 style="margin:0;font-size:clamp(1.5rem,3vw,2.05rem)">Terraria 3D Builder Hub</h1>
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <span class="pill pill-accent">Stack: 9999</span>
+    <span class="pill pill-green">Dedicated / Steam Co-op (2–4 GB)</span>
+  </div>
+</div>
+
+<div class="aeo-box">
+  <div class="aeo-label">Terraria Quick Reference</div>
+  <p>Terraria excels at 2D pixel art walls and themed Pylon towns. Blocks stack to 9,999, and vanilla co-op servers run effortlessly on 2 GB RAM.</p>
+</div>
+
+
+<section id="pixelart-app" class="tool-shell">
+  <div class="panel">
+    <h2>Upload Image or Try a Demo</h2>
+
+    <div class="control-group">
+      <label for="pa-file">Pick Any Image (Runs 100% locally)</label>
+      <input id="pa-file" type="file" accept="image/*" style="padding:8px">
+    </div>
+
+    <div class="control-group">
+      <label>Instant Built-in Demos</label>
+      <div style="display:grid;gap:7px">
+        <button type="button" class="btn btn-sm" data-pa-demo="creeper">Demo 1: Creeper Wall Mural</button>
+        <button type="button" class="btn btn-sm" data-pa-demo="sword">Demo 2: Diamond Sword</button>
+        <button type="button" class="btn btn-sm" data-pa-demo="shinobi">Demo 3: Leaf Ninja Crest</button>
+      </div>
+    </div>
+
+    <div class="control-group">
+      <label for="pa-width"><span>Target Width (blocks)</span><strong id="pa-width-val">24</strong></label>
+      <input id="pa-width" type="range" min="16" max="56" step="2" value="24">
+    </div>
+
+    <div class="control-group">
+      <label style="justify-content:flex-start;gap:8px;cursor:pointer">
+        <input id="pa-survival-only" type="checkbox">
+        <span>Survival-friendly blocks only (no Gold/Diamond)</span>
+      </label>
+    </div>
+
+    <div class="row-2" style="margin-top:14px">
+      <button type="button" class="btn" id="pa-export-png">Save PNG</button>
+      <button type="button" class="btn btn-primary" id="pa-export-mc">Export .mcfunction</button>
+    </div>
+
+    <h3 style="margin:18px 0 8px">Block Shopping List</h3>
+    <div id="pa-materials" style="max-height:320px;overflow-y:auto"></div>
+  </div>
+
+  <div>
+    <div class="stat-grid">
+      <div class="stat-card">
+        <div class="stat-label">Dimensions (W×H)</div>
+        <div class="stat-value" id="pa-stat-size">24 × 24</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Total Blocks</div>
+        <div class="stat-value" id="pa-stat-total">0</div>
+      </div>
+    </div>
+
+    <div class="canvas-stage">
+      <div class="canvas-wrap">
+        <canvas id="pa-canvas" class="grid-canvas" aria-label="Real Minecraft block pixel art canvas"></canvas>
+      </div>
+      <div id="pa-hover" style="font-size:0.84rem;color:var(--text-muted);text-align:center">
+        Hover any pixel to inspect the exact Minecraft block name & ID!
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<div class="row-2" style="margin-top:26px">
+  <div class="panel">
+    <h3>Terraria Practical Tips</h3>
+    <ul style="margin:0;padding-left:20px;color:var(--text-muted);display:grid;gap:8px;font-size:0.92rem">
+      <li>Upload any sprite or photo to generate a clean 2D block mosaic for base murals.</li>
+<li>Hammer outer block corners into slopes to smooth pixel-art curves and roofs.</li>
+    </ul>
+  </div>
+  <div class="panel">
+    <h3>Companion Tools</h3>
+    <div style="display:grid;gap:10px">
+      <a class="btn" href="../../../en/">Open 3D Voxel Studio →</a>
+      <a class="btn" href="../../../en/tools/pixel-art/">Image to Real Block Pixel Art →</a>
+      <a class="btn" href="../../../en/tools/anvil-calc/">MC Optimal Anvil Enchant Order →</a>
+      <a class="btn" href="../../../en/tools/server-calc/">Co-op Server RAM & Crash Fixer →</a>
+    </div>
+  </div>
+</div>
+
+
+<aside class="support-strip" aria-label="About BaseTools">
+  <div>
+    <strong>Zero Popups · 100% Free · Instant Client-Side Studio</strong>
+    <p>Every 3D building, crafting recipe, pixel-art mosaic, and anvil solver runs directly in your browser. Press Ctrl+D to bookmark!</p>
+  </div>
+  <a class="btn btn-sm" href="#top">Back to Top</a>
+</aside>
+
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong>BaseTools</strong> — AI Prompt-to-3D Voxel Buildings, Textured Blueprints &amp; 3×3 Crafting Recipes
+        <div style="margin-top:6px">© 2026 BaseTools · Prompt-to-3D Voxel Studio · No Login · Fast Static</div>
+        <div style="margin-top:4px;font-size:0.78rem;opacity:0.78">Disclaimer: Unofficial fan utility with original procedural pixel icons. Not affiliated with or endorsed by Mojang, Microsoft, or Redbeet Interactive.</div>
+      </div>
+      <div class="footer-links">
+        <a href="../../../en/games/minecraft/">Minecraft</a>
+<a href="../../../en/games/raft/">Raft</a>
+<a href="../../../en/games/valheim/">Valheim</a>
+<a href="../../../en/games/enshrouded/">Enshrouded</a>
+<a href="../../../en/games/palworld/">Palworld</a>
+<a href="../../../en/games/terraria/">Terraria</a>
+        <a href="../../../llms.txt">llms.txt</a>
+        <a href="../../../sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../../../assets/core.js" defer></script>
+  <script src="../../../assets/textures.js" defer></script>
+  <script src="../../../assets/pixel-art.js" defer></script>
+
+</body>
+</html>

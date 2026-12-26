@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>我的世界 (Minecraft) 3D 实体建筑图纸、合成配方与实用工具箱 | BaseTools</title>
+  <meta name="description" content="Minecraft 建筑工坊支持一句话生成 3D 实体城堡、木屋、古塔与精确 164 块满级 4 层信标神殿，自带真实方块贴图逐层图纸、3×3 工作台合成图与 .mcfunction 进游戏一键建造脚本，并附带防 39 级“过于昂贵”的铁砧最优附魔计算器。">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <link rel="canonical" href="https://basetools.pages.dev/games/minecraft/">
+  <link rel="alternate" hreflang="zh-CN" href="https://basetools.pages.dev/games/minecraft/">
+  <link rel="alternate" hreflang="en" href="https://basetools.pages.dev/en/games/minecraft/">
+  <link rel="alternate" hreflang="x-default" href="https://basetools.pages.dev/en/games/minecraft/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="BaseTools">
+  <meta property="og:title" content="我的世界 (Minecraft) 3D 实体建筑图纸、合成配方与实用工具箱 | BaseTools">
+  <meta property="og:description" content="Minecraft 建筑工坊支持一句话生成 3D 实体城堡、木屋、古塔与精确 164 块满级 4 层信标神殿，自带真实方块贴图逐层图纸、3×3 工作台合成图与 .mcfunction 进游戏一键建造脚本，并附带防 39 级“过于昂贵”的铁砧最优附魔计算器。">
+  <meta property="og:url" content="https://basetools.pages.dev/games/minecraft/">
+  <meta property="og:locale" content="zh_CN">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="我的世界 (Minecraft) 3D 实体建筑图纸、合成配方与实用工具箱 | BaseTools">
+  <meta name="twitter:description" content="Minecraft 建筑工坊支持一句话生成 3D 实体城堡、木屋、古塔与精确 164 块满级 4 层信标神殿，自带真实方块贴图逐层图纸、3×3 工作台合成图与 .mcfunction 进游戏一键建造脚本，并附带防 39 级“过于昂贵”的铁砧最优附魔计算器。">
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <link rel="stylesheet" href="../../assets/main.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "我的世界 (Minecraft) 3D 实体建筑图纸、合成配方与实用工具箱 | BaseTools", "url": "https://basetools.pages.dev/games/minecraft/", "description": "Minecraft 建筑工坊支持一句话生成 3D 实体城堡、木屋、古塔与精确 164 块满级 4 层信标神殿，自带真实方块贴图逐层图纸、3×3 工作台合成图与 .mcfunction 进游戏一键建造脚本，并附带防 39 级“过于昂贵”的铁砧最优附魔计算器。", "inLanguage": "zh-CN"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "BaseTools", "item": "https://basetools.pages.dev/"}, {"@type": "ListItem", "position": 2, "name": "我的世界 (Minecraft)", "item": "https://basetools.pages.dev/games/minecraft/"}]}</script>
+</head>
+<body id="top">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../../">
+        <span class="brand-mark" aria-hidden="true">BT</span>
+        <span>BaseTools</span>
+        <span class="brand-sub">基地工具</span>
+      </a>
+      <nav class="main-nav" aria-label="主导航">
+        <a class="nav-link active" href="../../">3D 工坊</a>
+<a class="nav-link" href="../../tools/pixel-art/">图片转方块</a>
+<a class="nav-link" href="../../tools/raft-planner/">Raft 造船</a>
+<a class="nav-link" href="../../tools/anvil-calc/">铁砧附魔</a>
+<a class="nav-link" href="../../tools/server-calc/">开服/报错</a>
+      </nav>
+      <div class="header-actions">
+        <a class="icon-btn" href="../../en/games/minecraft/" hreflang="en">EN</a>
+        <button type="button" class="icon-btn" id="theme-toggle">浅色</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      
+<nav class="breadcrumb" aria-label="Breadcrumb">
+  <a href="../../">3D 建筑工坊</a>
+  <span>/</span>
+  <span>我的世界 (Minecraft)</span>
+</nav>
+
+<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px">
+  <h1 style="margin:0;font-size:clamp(1.5rem,3vw,2.05rem)">我的世界 (Minecraft) 实体建造工坊</h1>
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <span class="pill pill-accent">堆叠上限：64</span>
+    <span class="pill pill-green">独立开服 / 局域网联机</span>
+  </div>
+</div>
+
+<div class="aeo-box">
+  <div class="aeo-label">我的世界 (Minecraft) 建造速查（AEO）</div>
+  <p>Minecraft 建筑工坊支持一句话生成 3D 实体城堡、木屋、古塔与精确 164 块满级 4 层信标神殿，自带真实方块贴图逐层图纸、3×3 工作台合成图与 .mcfunction 进游戏一键建造脚本，并附带防 39 级“过于昂贵”的铁砧最优附魔计算器。</p>
+</div>
+
+
+<section id="architect-app" data-default-template="castle" data-default-style="medieval">
+  <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px">
+    <span id="arch-engine-badge" class="pill pill-accent">🔵 10 大实体引擎（上线 Cloudflare 自动连真 AI）</span>
+    <button type="button" class="btn btn-sm" id="arch-ai-settings-btn">⚙ AI 引擎 / VIP 通行证</button>
+  </div>
+
+  <div id="arch-ai-settings" class="panel" style="display:none;margin-bottom:14px">
+    <h3 style="margin:0 0 8px">真 AI 无限建筑引擎 & VIP 通行证设置</h3>
+    <p style="margin:0 0 12px;font-size:0.84rem;color:var(--text-muted)">
+      上线 Cloudflare Pages 后默认自带免费每日 5 次真 AI 生成；如果你有 VIP 通行证码，或想在本地直接填自己的 DeepSeek / 硅基流动 / OpenAI 兼容 Key 测试，可在下方填入（仅保存在你的浏览器本地）：
+    </p>
+    <div class="row-2">
+      <div class="control-group">
+        <label for="ai-vip-code">VIP 无限通行证码（解锁每日无限次真 AI）</label>
+        <input id="ai-vip-code" type="text" placeholder="例如：BT-PRO-001">
+      </div>
+      <div class="control-group">
+        <label for="ai-api-key">可选：自带 API Key（本地测试用）</label>
+        <input id="ai-api-key" type="password" placeholder="sk-...">
+      </div>
+    </div>
+    <div class="row-2">
+      <div class="control-group" style="margin-bottom:10px">
+        <label for="ai-base-url">API 接口地址 (OpenAI 兼容)</label>
+        <input id="ai-base-url" type="text" value="https://api.deepseek.com/v1">
+      </div>
+      <div class="control-group" style="margin-bottom:10px">
+        <label for="ai-model">模型名称</label>
+        <input id="ai-model" type="text" value="deepseek-chat">
+      </div>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+      <button type="button" class="btn btn-sm btn-primary" id="ai-save-cfg">保存设置</button>
+      <span style="font-size:0.8rem;color:var(--text-soft)">（提示：站长在 site_data.json 填入爱发电/面包多商品链接后，此处自动显示支付按钮）</span>
+    </div>
+  </div>
+
+  <div class="prompt-bar">
+    <input id="arch-prompt" type="text" value="造一座我的世界的中世纪石砖城堡，带4个角塔和护城河" placeholder="直接说你想造什么：例如“现代泳池玻璃豪宅”“樱花日式庭院”“海盗船”“MC 城堡”..." aria-label="输入你想建造的建筑描述">
+    <button type="button" class="btn btn-primary" id="arch-generate" style="flex-shrink:0">生成 3D 实体建筑与图纸</button>
+  </div>
+
+  <div class="chip-row" aria-label="快捷建筑指令">
+    <button type="button" class="prompt-chip" data-prompt-chip="造一座我的世界的中世纪石砖城堡">造一座我的世界的中世纪石砖城堡</button>
+<button type="button" class="prompt-chip" data-prompt-chip="带泳池和落地窗的现代玻璃豪宅">带泳池和落地窗的现代玻璃豪宅</button>
+<button type="button" class="prompt-chip" data-prompt-chip="粉色樱花日式鸟居庭院">粉色樱花日式鸟居庭院</button>
+<button type="button" class="prompt-chip" data-prompt-chip="加勒比深色橡木海盗帆船">加勒比深色橡木海盗帆船</button>
+<button type="button" class="prompt-chip" data-prompt-chip="下界岩浆黑曜石魔王要塞">下界岩浆黑曜石魔王要塞</button>
+<button type="button" class="prompt-chip" data-prompt-chip="中式红墙金瓦三层宝塔">中式红墙金瓦三层宝塔</button>
+<button type="button" class="prompt-chip" data-prompt-chip="Raft 海上双层防鲨木筏游艇">Raft 海上双层防鲨木筏游艇</button>
+  </div>
+
+  <div id="arch-gallery" class="gallery-strip" aria-label="3D 实体建筑画廊"></div>
+
+  <div id="arch-ai-banner" class="notice notice-ok"></div>
+
+  <div class="architect-grid">
+    <div>
+      <div class="canvas-stage">
+        <div class="canvas-toolbar">
+          <div class="seg-group" style="max-width:340px">
+            <button type="button" class="seg-btn active" data-arch-view="3d">3D 实体建筑</button>
+            <button type="button" class="seg-btn" data-arch-view="2d">2D 逐层贴图图纸</button>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            <button type="button" class="btn btn-sm" id="arch-rot-left">↺ 左转</button>
+            <button type="button" class="btn btn-sm" id="arch-rot-right">↻ 右转</button>
+            <button type="button" class="btn btn-sm btn-success" id="arch-play">▶ 演示逐层盖楼</button>
+          </div>
+        </div>
+
+        <div class="canvas-wrap">
+          <canvas id="arch-canvas" class="grid-canvas" aria-label="3D 实体方块建筑与逐层贴图画布"></canvas>
+        </div>
+
+        <div style="width:100%;display:grid;gap:10px">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+            <label for="arch-layer" style="font-size:0.86rem;font-weight:700;color:var(--text-muted)">逐层建造剖切滑块：<strong id="arch-layer-val" style="color:var(--accent)"></strong></label>
+            <div style="display:flex;gap:6px">
+              <button type="button" class="btn btn-sm" id="arch-layer-prev">上一层 −</button>
+              <button type="button" class="btn btn-sm" id="arch-layer-next">下一层 +</button>
+            </div>
+          </div>
+          <input id="arch-layer" type="range" min="1" max="15" step="1" value="15">
+          <div id="arch-hover-tip" style="font-size:0.83rem;color:var(--text-muted);text-align:center"></div>
+        </div>
+
+        <div style="width:100%;display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;padding-top:6px;border-top:1px solid var(--border)">
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <select id="arch-style" aria-label="切换材质风格" style="width:auto;padding:6px 10px;font-size:0.84rem">
+              <option value="medieval">风格：中世纪石砖</option>
+              <option value="dark">风格：暗黑深板岩</option>
+              <option value="oak">风格：温暖原木</option>
+              <option value="oriental">风格：中式红墙金瓦</option>
+              <option value="desert">风格：沙漠砂岩</option>
+            </select>
+            <select id="arch-size" aria-label="切换建筑规模" style="width:auto;padding:6px 10px;font-size:0.84rem">
+              <option value="small">规模：精致省料</option>
+              <option value="medium" selected>规模：标准版</option>
+              <option value="large">规模：宏伟大型</option>
+            </select>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button type="button" class="btn btn-sm" id="arch-export-png">保存图纸 PNG</button>
+            <button type="button" class="btn btn-sm btn-primary" id="arch-export-mc">导出 MC 指令 (.mcfunction)</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="row-3" style="margin-bottom:14px">
+        <div class="stat-card">
+          <div class="stat-label">占地×层高</div>
+          <div class="stat-value" style="font-size:0.95rem;white-space:nowrap" id="arch-stat-dim">-</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">总方块数</div>
+          <div class="stat-value" style="font-size:1.05rem" id="arch-stat-total">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">方块种类</div>
+          <div class="stat-value" style="font-size:1.05rem" id="arch-stat-types">0</div>
+        </div>
+      </div>
+
+      <h2 style="margin-bottom:6px">游戏同款 3×3 合成台配方（点下方任意材料切换）</h2>
+      <div id="arch-recipe-viewer"></div>
+
+      <h3 style="margin:14px 0 8px">所需方块清单（带真实像素图案）</h3>
+      <div id="arch-materials" style="max-height:360px;overflow-y:auto;display:grid;gap:3px"></div>
+    </div>
+  </div>
+</section>
+
+
+<div class="row-2" style="margin-top:26px">
+  <div class="panel">
+    <h3>我的世界 (Minecraft) 玩家实战要点</h3>
+    <ul style="margin:0;padding-left:20px;color:var(--text-muted);display:grid;gap:8px;font-size:0.92rem">
+      <li>点右侧材料表里任意方块（如石砖、书架、灯笼），下方立刻展示游戏同款 3×3 工作台合成图。</li>
+<li>切换“2D 逐层贴图图纸”放副屏，每盖完一块点一下直接打绿勾，进度自动保存。</li>
+<li>创造模式或服主可直接点“导出 .mcfunction”，进游戏把整座 3D 城堡一键刷出来！</li>
+    </ul>
+  </div>
+  <div class="panel">
+    <h3>配套实用工具</h3>
+    <div style="display:grid;gap:10px">
+      <a class="btn" href="../../">打开 3D 实体建筑工坊 →</a>
+      <a class="btn" href="../../tools/pixel-art/">图片一键转真实方块像素画 →</a>
+      <a class="btn" href="../../tools/anvil-calc/">MC 铁砧防“过于昂贵”最优附魔 →</a>
+      <a class="btn" href="../../tools/server-calc/">联机服务器配置 & MC 报错秒查 →</a>
+    </div>
+  </div>
+</div>
+
+
+<aside class="support-strip" aria-label="支持说明">
+  <div>
+    <strong>零弹窗 · 永久免费 · 纯浏览器本地运行</strong>
+    <p>BaseTools 所有 3D 渲染、图片转方块和合成算法都在你电脑/手机本地秒算，无需登录。觉得顺手按 Ctrl+D 收藏分享给联机队友！</p>
+  </div>
+  <a class="btn btn-sm" href="#top">回到顶部</a>
+</aside>
+
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong>BaseTools · 基地工具</strong> — 说句话生成任意 3D 实体方块建筑、游戏贴图图纸与 3×3 合成配方
+        <div style="margin-top:6px">© 2026 BaseTools · 说句话生成 3D 实体方块建筑 · 零登录纯静态</div>
+        <div style="margin-top:4px;font-size:0.78rem;opacity:0.78">声明：本站为玩家自制工具与原创代码像素图示，非 Mojang / Microsoft / Redbeet Interactive 等官方产品，与各游戏厂商无隶属关系。</div>
+      </div>
+      <div class="footer-links">
+        <a href="../../games/minecraft/">我的世界 (Minecraft)</a>
+<a href="../../games/raft/">木筏求生 (Raft)</a>
+<a href="../../games/valheim/">英灵神殿 (Valheim)</a>
+<a href="../../games/enshrouded/">雾锁王国 (Enshrouded)</a>
+<a href="../../games/palworld/">幻兽帕鲁 (Palworld)</a>
+<a href="../../games/terraria/">泰拉瑞亚 (Terraria)</a>
+        <a href="../../llms.txt">llms.txt</a>
+        <a href="../../sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../../assets/core.js" defer></script>
+  <script src="../../assets/textures.js" defer></script>
+  <script src="../../assets/architect.js" defer></script>
+
+</body>
+</html>

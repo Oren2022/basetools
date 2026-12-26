@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Raft Layout Shipyard, Auto Shark Armor, Biofuel Calculator &amp; Story Blueprint Tracker | BaseTools</title>
+  <meta name="description" content="Design Raft ships with real pixel textures, Mirror X symmetry, Undo, automatic outer-perimeter shark armor, exact 6-engine &amp; biofuel burn rates, plus an 8-story-island blueprint checklist.">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <link rel="canonical" href="https://basetools.pages.dev/en/tools/raft-planner/">
+  <link rel="alternate" hreflang="zh-CN" href="https://basetools.pages.dev/tools/raft-planner/">
+  <link rel="alternate" hreflang="en" href="https://basetools.pages.dev/en/tools/raft-planner/">
+  <link rel="alternate" hreflang="x-default" href="https://basetools.pages.dev/en/tools/raft-planner/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="BaseTools">
+  <meta property="og:title" content="Raft Layout Shipyard, Auto Shark Armor, Biofuel Calculator &amp; Story Blueprint Tracker | BaseTools">
+  <meta property="og:description" content="Design Raft ships with real pixel textures, Mirror X symmetry, Undo, automatic outer-perimeter shark armor, exact 6-engine &amp; biofuel burn rates, plus an 8-story-island blueprint checklist.">
+  <meta property="og:url" content="https://basetools.pages.dev/en/tools/raft-planner/">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Raft Layout Shipyard, Auto Shark Armor, Biofuel Calculator &amp; Story Blueprint Tracker | BaseTools">
+  <meta name="twitter:description" content="Design Raft ships with real pixel textures, Mirror X symmetry, Undo, automatic outer-perimeter shark armor, exact 6-engine &amp; biofuel burn rates, plus an 8-story-island blueprint checklist.">
+  <link rel="icon" type="image/svg+xml" href="../../../assets/favicon.svg">
+  <link rel="stylesheet" href="../../../assets/main.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Raft Textured Shipyard & Biofuel Planner", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web Browser", "url": "https://basetools.pages.dev/en/tools/raft-planner/", "description": "Design Raft ships with real pixel textures, Mirror X symmetry, Undo, automatic outer-perimeter shark armor, exact 6-engine & biofuel burn rates, plus an 8-story-island blueprint checklist.", "inLanguage": "en", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do Collection Nets count toward the 100-foundation engine limit?", "acceptedAnswer": {"@type": "Answer", "text": "No. Only bottom-level floating foundations count; nets and upper floors add zero engine load."}}, {"@type": "Question", "name": "Does piping Biofuel from a Fuel Tank save fuel?", "acceptedAnswer": {"@type": "Answer", "text": "Yes! A piped Fuel Tank yields 12 minutes per Biofuel canister per engine (5 cans/hr) versus 10 minutes (6 cans/hr) when inserted manually."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "BaseTools", "item": "https://basetools.pages.dev/en/"}, {"@type": "ListItem", "position": 2, "name": "Raft Textured Shipyard & Biofuel Planner", "item": "https://basetools.pages.dev/en/tools/raft-planner/"}]}</script>
+</head>
+<body id="top">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../../../en/">
+        <span class="brand-mark" aria-hidden="true">BT</span>
+        <span>BaseTools</span>
+        <span class="brand-sub">3D Builder</span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-link" href="../../../en/">3D Studio</a>
+<a class="nav-link" href="../../../en/tools/pixel-art/">Pixel Art</a>
+<a class="nav-link active" href="../../../en/tools/raft-planner/">Raft Ship</a>
+<a class="nav-link" href="../../../en/tools/anvil-calc/">Anvil Opt</a>
+<a class="nav-link" href="../../../en/tools/server-calc/">Server/Fix</a>
+      </nav>
+      <div class="header-actions">
+        <a class="icon-btn" href="../../../tools/raft-planner/" hreflang="zh-CN">中文</a>
+        <button type="button" class="icon-btn" id="theme-toggle">Light</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      
+<nav class="breadcrumb" aria-label="Breadcrumb">
+  <a href="../../../en/">3D Studio</a>
+  <span>/</span>
+  <span>Raft Textured Shipyard &amp; Biofuel Planner</span>
+</nav>
+
+<h1 style="margin:0 0 12px;font-size:clamp(1.5rem,3vw,2.05rem)">Raft Textured Shipyard &amp; Biofuel Planner</h1>
+
+<div class="aeo-box">
+  <div class="aeo-label">Direct Formula & Answer</div>
+  <p>In Raft, 1 Engine powers 100 bottom-layer foundations (nets excluded) and 6 Engines power unlimited size. Each Biofuel can burns for 10 min manually or 12 min via Fuel Tank pipes (5 cans/hour per engine). Armoring only the outermost water-exposed perimeter protects the entire raft from Bruce.</p>
+</div>
+
+
+<section id="raft-app" class="tool-shell">
+  <div class="panel">
+    <h2>Shipyard Brushes & Tools</h2>
+
+    <div class="control-group">
+      <label>Drag to Paint (Right-Click Erase)</label>
+      <div class="seg-group">
+        <button type="button" class="seg-btn active" data-brush="1">Plank Deck</button>
+        <button type="button" class="seg-btn" data-brush="2">Armor</button>
+        <button type="button" class="seg-btn" data-brush="3">Net</button>
+        <button type="button" class="seg-btn" data-brush="4">Engine</button>
+        <button type="button" class="seg-btn" data-brush="5">Anchor</button>
+        <button type="button" class="seg-btn" data-brush="0">Erase</button>
+      </div>
+    </div>
+
+    <div class="row-2" style="margin-bottom:12px">
+      <button type="button" class="seg-btn active" id="raft-mirror-toggle">Mirror X: ON</button>
+      <button type="button" class="btn btn-sm" id="raft-undo">↶ Undo</button>
+    </div>
+
+    <div class="control-group">
+      <label>Smart Outer-Only Shark Armor</label>
+      <div style="display:grid;gap:8px">
+        <button type="button" class="btn btn-success" id="raft-auto-armor">Auto-Armor Outer Perimeter</button>
+        <button type="button" class="btn" id="raft-strip-inner">Armor Outer & Strip Inner</button>
+      </div>
+    </div>
+
+    <div class="control-group">
+      <label>Load Ship Templates</label>
+      <div style="display:grid;gap:7px">
+        <button type="button" class="btn btn-sm" data-preset="starter">Starter Ship (1 Engine + 11 Nets)</button>
+        <button type="button" class="btn btn-sm" data-preset="mid">Midgame Cruiser (2 Engines)</button>
+        <button type="button" class="btn btn-sm" data-preset="mega">6-Engine Mega Hull (27-Wide Nets)</button>
+      </div>
+    </div>
+
+    <div class="row-2" style="margin-top:12px">
+      <button type="button" class="btn btn-primary" id="raft-export">Export PNG</button>
+      <button type="button" class="btn btn-danger" id="raft-clear">Clear</button>
+    </div>
+  </div>
+
+  <div>
+    <div class="stat-grid">
+      <div class="stat-card">
+        <div class="stat-label">Engine-Load Tiles</div>
+        <div class="stat-value" id="rf-foundations">0</div>
+        <div class="stat-sub">Nets excluded</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Engines (Has/Req)</div>
+        <div class="stat-value" id="rf-engines">0 / 0</div>
+        <div class="stat-sub">100/eng · 6 cap</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Collection Nets</div>
+        <div class="stat-value" id="rf-nets">0</div>
+        <div class="stat-sub">26–28 full sweep</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Armored Perimeter</div>
+        <div class="stat-value" id="rf-armored">0</div>
+        <div class="stat-sub">1 Ingot + 2 Nails</div>
+      </div>
+    </div>
+
+    <div id="rf-engine-banner" class="notice"></div>
+    <div id="rf-shark-banner" class="notice"></div>
+    <div id="rf-biofuel-out" class="notice"></div>
+
+    <div class="canvas-stage" style="margin-bottom:18px">
+      <div class="canvas-wrap">
+        <canvas id="raft-canvas" class="grid-canvas" aria-label="Textured Raft shipyard canvas"></canvas>
+      </div>
+    </div>
+
+    <div class="row-2">
+      <div class="panel">
+        <h3>Total Ship Materials</h3>
+        <div style="overflow-x:auto">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Material</th>
+                <th>Qty</th>
+                <th>Stacks</th>
+              </tr>
+            </thead>
+            <tbody id="rf-materials-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>Raft 8 Story Islands & Blueprint Checklist</h3>
+        <div id="rf-story-list" style="display:grid;gap:7px;max-height:360px;overflow-y:auto"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section aria-label="Frequently Asked Questions"><div class="section-head"><h2>Frequently Asked Questions</h2></div><div class="faq-list"><details class="faq-item"><summary>Do Collection Nets count toward the 100-foundation engine limit?</summary><p>No. Only bottom-level floating foundations count; nets and upper floors add zero engine load.</p></details>
+<details class="faq-item"><summary>Does piping Biofuel from a Fuel Tank save fuel?</summary><p>Yes! A piped Fuel Tank yields 12 minutes per Biofuel canister per engine (5 cans/hr) versus 10 minutes (6 cans/hr) when inserted manually.</p></details></div></section>
+
+<aside class="support-strip" aria-label="About BaseTools">
+  <div>
+    <strong>Zero Popups · 100% Free · Instant Client-Side Studio</strong>
+    <p>Every 3D building, crafting recipe, pixel-art mosaic, and anvil solver runs directly in your browser. Press Ctrl+D to bookmark!</p>
+  </div>
+  <a class="btn btn-sm" href="#top">Back to Top</a>
+</aside>
+
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong>BaseTools</strong> — AI Prompt-to-3D Voxel Buildings, Textured Blueprints &amp; 3×3 Crafting Recipes
+        <div style="margin-top:6px">© 2026 BaseTools · Prompt-to-3D Voxel Studio · No Login · Fast Static</div>
+        <div style="margin-top:4px;font-size:0.78rem;opacity:0.78">Disclaimer: Unofficial fan utility with original procedural pixel icons. Not affiliated with or endorsed by Mojang, Microsoft, or Redbeet Interactive.</div>
+      </div>
+      <div class="footer-links">
+        <a href="../../../en/games/minecraft/">Minecraft</a>
+<a href="../../../en/games/raft/">Raft</a>
+<a href="../../../en/games/valheim/">Valheim</a>
+<a href="../../../en/games/enshrouded/">Enshrouded</a>
+<a href="../../../en/games/palworld/">Palworld</a>
+<a href="../../../en/games/terraria/">Terraria</a>
+        <a href="../../../llms.txt">llms.txt</a>
+        <a href="../../../sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../../../assets/core.js" defer></script>
+  <script src="../../../assets/textures.js" defer></script>
+  <script src="../../../assets/raft-planner.js" defer></script>
+
+</body>
+</html>
